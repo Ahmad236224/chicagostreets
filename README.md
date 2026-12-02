@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Chicago Street — website demo
 
-## Getting Started
+A single-page, high-end restaurant website for **Chicago Street** (deep-dish pizza & burgers, DHA Phase 1, Lahore), built by Quishub as a pitch demo.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build (fully static)
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Stack: Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Motion (Framer Motion) · GSAP ScrollTrigger · Lucide.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Sections (one page)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Nav → Hero slider (Deep Dish / Molten Lava / Loaded Fries) → marquee → Explore our food → Deep Dish Experience (GSAP pinned scroll, desktop) → Molten Lava → Burger collection → Full interactive menu (search, filters, item modal with sizes/add-ons) → Atmosphere gallery → Google reviews → Instagram gallery → Final CTA → Footer with live Google Map and all branches. Mobile gets a sticky Order/Call bar.
 
-## Learn More
+## Data — where it comes from
 
-To learn more about Next.js, take a look at the following resources:
+- `lib/menu.ts` — every item, price, size and add-on, taken from the restaurant's own ordering site <https://now.menu/chicagostreet> on 2 Dec 2026. Size prices on that platform are **add-ons** (e.g. Medium 7" = `+ Rs 700`), so totals are base + add-on. The platform has no item descriptions, so none were invented.
+- `lib/site.ts` — address, phone, hours and coordinates (now.menu); branch addresses (Google Maps) cross-checked against the phone numbers in the Instagram bio; Google rating 4.1 from 572 reviews; review excerpts are genuine public Google reviews.
+- All ordering CTAs deep-link to the matching product on now.menu; checkout happens there.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Images
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`public/images/*` are the restaurant's own photos from now.menu (resized). `public/images/cut/*` are background-removed versions (made locally with `rembg`). The Firehouse, Mama Mia, plain/masala/garlic-mayo fries, drinks, sauces and Half & Half have no photo on the platform, so they use typographic tiles.
 
-## Deploy on Vercel
+**Before going live:** get Chicago Street's written permission to use their photography and brand, and ask them for higher-resolution interior/storefront photos (the only interior image available is 767px).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Editing
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Change prices/items in `lib/menu.ts` only — every section reads from it.
+- Brand colours live in `app/globals.css` (`--color-teal: #21bcc1`, sampled from the original logo).
