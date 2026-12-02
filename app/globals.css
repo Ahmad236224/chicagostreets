@@ -1,14 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-teal: #21bcc1;
-  --color-teal-deep: #0e8f94;
+  --color-teal: #1abac1;
+  --color-teal-deep: #0c8a90;
   --color-ink: #101010;
   --color-coal: #0a0a0a;
-  --color-paper: #f7f5ef;
+  --color-paper: #ffffff;
   --font-display: var(--font-anton), "Arial Narrow", sans-serif;
   --font-sans: var(--font-dm), system-ui, sans-serif;
   --font-mono: var(--font-mono-face), ui-monospace, monospace;
+  --font-script: var(--font-script-face), "Brush Script MT", cursive;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -19,8 +20,8 @@ html {
 }
 
 body {
-  background: var(--color-coal);
-  color: var(--color-paper);
+  background: #ffffff;
+  color: var(--color-ink);
   font-family: var(--font-sans);
   overflow-x: clip;
   text-rendering: optimizeLegibility;
@@ -46,9 +47,14 @@ body {
 }
 
 /* Nav logo swaps to black over the turquoise hero slide */
-html[data-hero="teal"] header[data-top="true"] .logo-teal { opacity: 0; }
-html[data-hero="teal"] header[data-top="true"] .logo-ink { opacity: 1; }
-html[data-hero="teal"] header[data-top="true"] [aria-controls="mobile-menu"] { background: rgb(16 16 16 / .85); }
+header[data-top="true"] .logo-teal { opacity: 0; }
+header[data-top="true"] .logo-ink { opacity: 1; }
+header[data-top="true"] [aria-controls="mobile-menu"] { background: #101010; }
+header[data-top="true"] .nav-order { background: #101010; color: #fff; }
+header[data-top="true"] .nav-order:hover { background: #fff; color: #101010; }
+header[data-top="true"] .nav-links { background: rgb(255 255 255 / .9); box-shadow: none; }
+header[data-top="true"] .nav-links a { color: #101010; }
+header[data-top="true"] .nav-links a:hover { background: #1abac1; color: #fff; }
 
 header[data-open="true"] .logo-teal { opacity: 0; }
 header[data-open="true"] .logo-ink { opacity: 1; }
@@ -56,10 +62,11 @@ header[data-open="true"] [aria-controls="mobile-menu"] { background: #101010; }
 
 /* Street-sign label */
 .sign {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
-  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  font-size: 0.68rem;
 }
 
 /* Fade dark product photography into the black stage */
@@ -71,7 +78,7 @@ header[data-open="true"] [aria-controls="mobile-menu"] { background: #101010; }
 }
 
 /* Film grain */
-.grain::after {
+.grain-disabled::after {
   content: "";
   position: absolute;
   inset: 0;

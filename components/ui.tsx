@@ -30,13 +30,14 @@ export function Magnetic({ children, strength = 0.3, className = "" }: { childre
   );
 }
 
-type BtnProps = ComponentProps<"a"> & { variant?: "teal" | "ink" | "ghost" | "paper"; icon?: ReactNode };
+type BtnProps = ComponentProps<"a"> & { variant?: "teal" | "ink" | "white" | "ghost" | "paper"; icon?: ReactNode };
 
 const variants = {
-  teal: "bg-teal text-ink hover:bg-paper",
-  ink: "bg-ink text-paper hover:bg-paper hover:text-ink",
-  paper: "bg-paper text-ink hover:bg-teal",
-  ghost: "text-paper ring-1 ring-inset ring-paper/30 hover:ring-teal hover:text-teal",
+  teal: "bg-teal text-ink hover:bg-ink hover:text-white",
+  ink: "bg-ink text-white hover:bg-white hover:text-ink",
+  white: "bg-white text-ink hover:bg-ink hover:text-white",
+  paper: "bg-white text-ink hover:bg-ink hover:text-white",
+  ghost: "text-white ring-2 ring-inset ring-white/40 hover:bg-white hover:text-ink",
 };
 
 /** Pill CTA with a sliding arrow. External links open in a new tab. */
@@ -48,7 +49,7 @@ export function Cta({ variant = "teal", icon, children, className = "", href = "
         href={href}
         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         {...rest}
-        className={`group inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-xs sm:gap-3 sm:px-6 sm:text-sm font-semibold uppercase tracking-[0.12em] transition-colors duration-300 ${variants[variant]} ${className}`}
+        className={`group inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-xs sm:gap-3 sm:px-6 sm:text-sm font-bold uppercase tracking-[0.1em] transition-colors duration-300 ${variants[variant]} ${className}`}
       >
         <span>{children}</span>
         {icon && <span className="inline-flex transition-transform duration-300 group-hover:translate-x-1">{icon}</span>}
@@ -92,12 +93,42 @@ export function FadeUp({ children, className = "", delay = 0 }: { children: Reac
   );
 }
 
-export function SectionTag({ n, children, className = "" }: { n: string; children: ReactNode; className?: string }) {
+export function SectionTag({ n, children, className = "" }: { n?: string; children: ReactNode; className?: string }) {
+  void n;
   return (
-    <p className={`sign flex items-center gap-3 text-teal ${className}`}>
-      <span className="inline-flex h-6 items-center bg-teal px-2 text-ink">{n}</span>
+    <p className={`flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.3em] text-teal ${className}`}>
+      <span aria-hidden className="text-base leading-none">✦</span>
       {children}
     </p>
+  );
+}
+
+/** Hand-drawn scribble arrow (like a marker note on a menu board). */
+export function Scribble({ className = "", flip = false }: { className?: string; flip?: boolean }) {
+  return (
+    <svg viewBox="0 0 60 48" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" className={className} style={flip ? { transform: "scaleX(-1)" } : undefined} aria-hidden>
+      <path d="M6 4c4 10 3 20 10 27 6 6 15 8 26 9" />
+      <path d="M34 33l9 7-10 5" />
+    </svg>
+  );
+}
+
+/** Rotating stamp: ink disc with a text ring. */
+export function Stamp({ text, center, className = "" }: { text: string; center: ReactNode; className?: string }) {
+  const id = `stamp-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+  return (
+    <div className={`relative grid place-items-center rounded-full bg-ink text-white ${className}`}>
+      <svg viewBox="0 0 200 200" className="spin-slow absolute inset-0 size-full" aria-hidden>
+        <defs>
+          <path id={id} d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0" />
+        </defs>
+        <text className="fill-current" style={{ fontFamily: "var(--font-sans)", fontWeight: 700, fontSize: 15, letterSpacing: 3 }}>
+          <textPath href={`#${id}`}>{text}</textPath>
+        </text>
+      </svg>
+      <span className="absolute inset-[22%] rounded-full border border-white/25" aria-hidden />
+      <div className="relative text-center text-teal">{center}</div>
+    </div>
   );
 }
 

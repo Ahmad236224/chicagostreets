@@ -1,15 +1,14 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
-import Marquee from "@/components/Marquee";
-import Categories from "@/components/Categories";
-import DeepDish from "@/components/DeepDish";
-import MoltenLava from "@/components/MoltenLava";
+import Explore from "@/components/Explore";
 import Burgers from "@/components/Burgers";
+import DeepDish from "@/components/DeepDish";
+import Bestsellers from "@/components/Bestsellers";
+import LoadedFries from "@/components/LoadedFries";
 import Menu from "@/components/Menu";
-import Atmosphere from "@/components/Atmosphere";
 import Reviews from "@/components/Reviews";
 import Instagram from "@/components/Instagram";
-import FinalCta from "@/components/FinalCta";
+import NextStop from "@/components/NextStop";
 import Footer from "@/components/Footer";
 import MobileOrderBar from "@/components/MobileOrderBar";
 
@@ -22,16 +21,15 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <Marquee />
-        <Categories />
-        <DeepDish />
-        <MoltenLava />
+        <Explore />
         <Burgers />
+        <DeepDish />
+        <Bestsellers />
+        <LoadedFries />
         <Menu />
-        <Atmosphere />
         <Reviews />
         <Instagram />
-        <FinalCta />
+        <NextStop />
       </main>
       <Footer />
       <MobileOrderBar />

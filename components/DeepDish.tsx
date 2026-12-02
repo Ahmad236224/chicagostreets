@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { byId, formatRs, sizeGroup } from "@/lib/menu";
-import { Cta, SectionTag } from "./ui";
+import { Cta } from "./ui";
 
 const flavours = [
   { id: 12153, short: "Chicago Special", img: "/images/deep-dish-chicago-special.jpg", word: "Special" },
@@ -52,7 +52,7 @@ export default function DeepDish() {
     const mm = gsap.matchMedia();
     mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
       trigger.current = ScrollTrigger.create({
-        trigger: section.current,
+        trigger: pin.current,
         start: "top top",
         end: () => `+=${window.innerHeight * 3.2}`,
         pin: pin.current,
@@ -85,9 +85,27 @@ export default function DeepDish() {
   const sizes = sizeGroup(item);
 
   return (
-    <section id="signatures" ref={section} aria-labelledby="deep-title" className="relative bg-ink">
-      <div ref={pin} className="grain relative overflow-hidden lg:h-screen">
-        <div className="street-grid absolute inset-0" />
+    <section id="signatures" ref={section} aria-labelledby="deep-title" className="relative bg-ink text-white">
+      <div className="bg-white text-ink">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-end gap-8 px-5 pb-14 pt-20 md:px-10 lg:grid-cols-[1.5fr_0.6fr] lg:pb-16 lg:pt-24">
+          <div>
+            <p className="font-script text-2xl text-teal md:text-4xl">baked tall, pulled long</p>
+            <h2 className="display mt-1 text-[16vw] text-ink lg:text-[8.6vw]">
+              Deep dish <br />
+              <span className="text-teal">pizza.</span>
+            </h2>
+          </div>
+          <div className="lg:pb-6">
+            <p className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-teal">Small 5″ · Medium 7″ · Large 10″</p>
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink/70">Chicago Street’s signature. Four flavours plus Half & Half — scroll to meet them.</p>
+            <p className="mt-4 flex items-baseline gap-3 border-t border-ink/15 pt-4">
+              <span className="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-ink/50">From</span>
+              <span className="display text-4xl text-teal">Rs 649</span>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div ref={pin} className="relative overflow-hidden lg:h-screen">
 
         {/* Giant flavour word in the background */}
         <div className="pointer-events-none absolute inset-0 hidden items-center justify-center lg:flex" aria-hidden>
@@ -108,7 +126,7 @@ export default function DeepDish() {
         <div className="relative mx-auto grid h-full max-w-[1500px] grid-cols-1 gap-10 px-5 py-24 md:px-10 lg:grid-cols-[1fr_1.05fr_0.8fr] lg:items-center lg:gap-8 lg:pb-12 lg:pt-28">
           {/* Headline + flavour selector */}
           <div className="lg:self-center">
-            <SectionTag n="02">The Deep Dish Experience</SectionTag>
+            <p className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-teal">03 — The Deep Dish Experience</p>
             <h2 id="deep-title" className="display mt-6 text-[17vw] lg:text-[6.4vw]">
               Not your <br />
               <span className="text-teal">average</span> <br />

@@ -2,64 +2,61 @@
 
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { byId, formatRs, hasPricedSizes, priceLabel } from "@/lib/menu";
-import { Cta, RoundBadge } from "./ui";
+import { byId, formatRs, hasPricedSizes } from "@/lib/menu";
+import { Cta, Scribble, Stamp } from "./ui";
 
 type Slide = {
   id: number;
   short: string;
-  cut: string;
-  words: [string, string];
-  bg: string;
-  type: string;
-  outline: 0 | 1 | 2;
-  tilt: number;
-  note: string;
-  imgClass: string;
+  word: string;
+  notes: [[string, string], [string, string]];
+  lift: number;
 };
 
 const slides: Slide[] = [
-  {
-    id: 12153,
-    short: "Deep Dish",
-    cut: "/images/cut/deep-dish-chicago-special.png",
-    words: ["Go Deep.", "Eat Big."],
-    bg: "#0a0a0a",
-    type: "text-teal",
-    outline: 2,
-    tilt: 0,
-    note: 'Small 5" · Medium 7" · Large 10"',
-    imgClass: "h-[46vh] md:h-[68vh] lg:h-[86vh] md:translate-y-[6%]",
-  },
-  {
-    id: 12147,
-    short: "Molten Lava",
-    cut: "/images/cut/molten-lava.png",
-    words: ["Molten", "Lava."],
-    bg: "#21bcc1",
-    type: "text-ink",
-    outline: 1,
-    tilt: -3,
-    note: "Beef or Chicken",
-    imgClass: "h-[42vh] md:h-[62vh] lg:h-[80vh] md:translate-y-[4%]",
-  },
-  {
-    id: 12169,
-    short: "Loaded Fries",
-    cut: "/images/cut/loaded-fries.png",
-    words: ["Loaded", "& Loud."],
-    bg: "#101010",
-    type: "text-paper",
-    outline: 1,
-    tilt: 4,
-    note: "Add a dip from Rs 59",
-    imgClass: "h-[38vh] md:h-[56vh] lg:h-[74vh] md:translate-y-[2%]",
-  },
+  { id: 12153, short: "Deep Dish", word: "Deep", notes: [["Chicago-style", "deep dish"], ["Pull it", "long"]], lift: 0 },
+  { id: 12147, short: "Molten Lava", word: "Melt", notes: [["The Chicago", "Special"], ["Beef or", "chicken"]], lift: 9 },
+  { id: 12169, short: "Loaded Fries", word: "Load", notes: [["Loaded", "& loud"], ["Add a dip", "from Rs 59"]], lift: 12 },
 ];
 
 const DURATION = 6500;
+
+/** Deep dish with the slice pulled out of the pie — the slice layer stretches from the pie line. */
+function PizzaPull({ reduce }: { reduce: boolean | null }) {
+  const src = "/images/cut/deep-dish-chicago-special.png";
+  const sizes = "(min-width:1024px) 44vw, 80vw";
+  return (
+    <div className="relative size-full">
+      <Image
+        src={src}
+        alt="Chicago Special Deep Dish Pizza with a slice pulled out and long strands of cheese"
+        fill
+        preload
+        sizes={sizes}
+        quality={80}
+        className="object-contain"
+        style={{ clipPath: "polygon(0 0, 55.5% 0, 55.5% 62%, 100% 62%, 100% 100%, 0 100%)" }}
+      />
+      <motion.div
+        className="absolute inset-0"
+        style={{ transformOrigin: "50% 62.4%", clipPath: "polygon(54.5% 0, 100% 0, 100% 63.2%, 54.5% 63.2%)" }}
+        initial={reduce ? false : { scaleY: 0.82 }}
+        animate={reduce ? undefined : { scaleY: [0.82, 1.06, 1.0, 1.06] }}
+        transition={{ duration: 3.6, times: [0, 0.45, 0.72, 1], ease: "easeInOut", repeat: Infinity, repeatType: "mirror", delay: 0.5 }}
+      >
+        <Image src={src} alt="" aria-hidden fill sizes={sizes} quality={80} className="object-contain" />
+      </motion.div>
+    </div>
+  );
+}
+
+function Product({ slide, reduce }: { slide: Slide; reduce: boolean | null }) {
+  if (slide.id === 12153) return <PizzaPull reduce={reduce} />;
+  const src = slide.id === 12147 ? "/images/cut/molten-lava.png" : "/images/cut/loaded-fries.png";
+  return <Image src={src} alt={byId(slide.id).name} fill sizes="(min-width:1024px) 44vw, 80vw" quality={80} className="object-contain" />;
+}
 
 export default function Hero() {
   const [i, setI] = useState(0);
@@ -68,8 +65,8 @@ export default function Hero() {
   const ref = useRef<HTMLElement>(null);
   const touchX = useRef(0);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const textY = useTransform(scrollYProgress, [0, 1], ["0%", "-12%"]);
+  const stageY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
+  const wordY = useTransform(scrollYProgress, [0, 1], ["0%", "-20%"]);
 
   const go = useCallback((n: number) => setI((n + slides.length) % slides.length), []);
 
@@ -81,11 +78,6 @@ export default function Hero() {
 
   const s = slides[i];
   const item = byId(s.id);
-  const onTeal = s.bg === "#21bcc1";
-
-  useEffect(() => {
-    document.documentElement.dataset.hero = onTeal ? "teal" : "dark";
-  }, [onTeal]);
 
   return (
     <section
@@ -93,7 +85,7 @@ export default function Hero() {
       ref={ref}
       aria-roledescription="carousel"
       aria-label="Signature dishes"
-      className="grain relative h-[100svh] min-h-[640px] overflow-hidden"
+      className="relative overflow-hidden bg-teal text-ink"
       onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
       onPointerLeave={() => setPaused(false)}
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
@@ -102,178 +94,149 @@ export default function Hero() {
         if (Math.abs(dx) > 50) go(dx < 0 ? i + 1 : i - 1);
       }}
     >
-      <motion.div className="absolute inset-0" animate={{ backgroundColor: s.bg }} transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }} />
-      <div className={`street-grid absolute inset-0 transition-opacity duration-700 ${onTeal ? "opacity-40 mix-blend-multiply" : "opacity-100"}`} />
-      <div
-        className="pointer-events-none absolute left-1/2 top-[58%] size-[110vmin] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl transition-colors duration-700"
-        style={{ background: onTeal ? "radial-gradient(closest-side, rgb(255 255 255 / .35), transparent)" : "radial-gradient(closest-side, rgb(33 188 193 / .28), transparent)" }}
-      />
+      <div className="relative mx-auto flex min-h-[100svh] max-w-[1600px] flex-col px-5 pb-24 pt-24 md:px-10 lg:block lg:h-[100svh] lg:min-h-[700px] lg:pb-0 lg:pt-0">
+        {/* Copy */}
+        <div className="relative z-30 lg:absolute lg:left-10 lg:top-[19%] lg:w-[40%] xl:left-14">
+          <p className="text-[0.68rem] font-bold uppercase tracking-[0.3em] text-ink">Deep dish · Big bites · DHA Phase 1</p>
+          <h1 className="display mt-4 text-[18vw] text-white sm:text-[14vw] lg:text-[clamp(5rem,8.4vw,9.5rem)]">
+            <span className="block">Go deep.</span>
+            <span className="block">Eat big.</span>
+            <span className="sr-only"> Chicago Street — deep-dish pizza and burgers in DHA Phase 1, Lahore.</span>
+          </h1>
+          <p className="mt-5 max-w-sm text-base leading-relaxed text-ink/80 lg:text-lg">
+            Chicago-inspired deep-dish pizzas, indulgent burgers and bold flavours. Right here in Lahore.
+          </p>
+          <div className="mt-7 flex gap-2 sm:gap-3">
+            <Cta href={item.url} variant="ink" icon={<ArrowUpRight className="size-4" />}>
+              Order Now
+            </Cta>
+            <Cta href="#menu" variant="white" icon={<ArrowRight className="size-4" />}>
+              Explore Menu
+            </Cta>
+          </div>
+        </div>
 
-      <h1 className="sr-only">Chicago Street — Go deep. Eat big. Deep-dish pizza and burgers in DHA Phase 1, Lahore.</h1>
-
-      {/* Oversized type BEHIND the food */}
-      <motion.div style={{ y: textY }} className="absolute inset-x-0 top-[17%] z-10 md:top-[12%]" aria-hidden>
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.div key={i} className="flex flex-col items-center" style={{ rotate: s.tilt }}>
-            {s.words.map((w, wi) => (
-              <span key={wi} className="block overflow-hidden">
-                <motion.span
-                  className={`display block whitespace-nowrap text-[23vw] leading-[0.84] md:text-[16.5vw] ${s.type} ${s.outline === wi + 1 ? "outline-text" : ""}`}
-                  initial={reduce ? { opacity: 0 } : { y: "100%" }}
-                  animate={reduce ? { opacity: 1 } : { y: "0%" }}
-                  exit={reduce ? { opacity: 0 } : { y: "-100%" }}
-                  transition={{ duration: 0.85, delay: wi * 0.08, ease: [0.76, 0, 0.24, 1] }}
-                >
-                  {w}
-                </motion.span>
-              </span>
-            ))}
+        {/* Stage */}
+        <div className="relative order-first -mx-5 mb-2 h-[96vw] max-h-[600px] sm:h-[72vw] lg:absolute lg:inset-0 lg:mx-0 lg:mb-0 lg:h-auto lg:max-h-none">
+          <motion.div style={{ y: wordY }} aria-hidden className="pointer-events-none absolute inset-x-0 top-[2%] flex justify-center lg:left-[36%] lg:top-[6%]">
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.span
+                key={s.word}
+                className="display block text-[44vw] leading-[0.8] text-ink/[0.09] lg:text-[29vw]"
+                initial={reduce ? { opacity: 0 } : { y: "40%", opacity: 0 }}
+                animate={{ y: "0%", opacity: 1 }}
+                exit={reduce ? { opacity: 0 } : { y: "-30%", opacity: 0 }}
+                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              >
+                {s.word}
+              </motion.span>
+            </AnimatePresence>
           </motion.div>
-        </AnimatePresence>
-      </motion.div>
 
-      {/* Product */}
-      <motion.div style={{ y: imgY }} className="pointer-events-none absolute inset-x-0 bottom-[31%] z-20 flex justify-center md:bottom-0">
-        <AnimatePresence mode="popLayout" initial={false}>
           <motion.div
-            key={i}
-            className={`relative aspect-[4/5] ${s.imgClass}`}
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 120, scale: 0.86, rotate: -8 }}
-            animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -60, scale: 1.08, rotate: 6 }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+            style={{ y: stageY }}
+            className="absolute bottom-[-8%] left-1/2 z-20 aspect-[4/5] h-[100%] -translate-x-1/2 lg:bottom-[-12%] lg:left-auto lg:right-[5%] lg:h-[86%] lg:translate-x-0"
           >
-            <motion.div
-              className="relative size-full"
-              animate={reduce ? undefined : { y: [0, -12, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <Image
-                src={s.cut}
-                alt={item.name}
-                fill
-                preload={i === 0}
-                sizes="(min-width: 768px) 70vh, 50vh"
-                quality={80}
-                className="object-contain drop-shadow-[0_40px_60px_rgb(0_0_0/0.55)]"
-              />
-            </motion.div>
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.div
+                key={s.id}
+                className="absolute inset-0"
+                initial={reduce ? { opacity: 0 } : { opacity: 0, y: 140, scale: 0.8, rotate: -6 }}
+                animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, y: 80, scale: 0.86, rotate: 6 }}
+                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                style={{ filter: "drop-shadow(0 30px 26px rgb(0 70 72 / 0.35))", top: `-${s.lift}%`, bottom: `${s.lift}%` }}
+              >
+                <Product slide={s} reduce={reduce} />
+              </motion.div>
+            </AnimatePresence>
           </motion.div>
-        </AnimatePresence>
-      </motion.div>
 
-      {/* Price sticker in front of the product */}
-      <div className="absolute right-[6%] top-[22%] z-30 hidden md:block">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={i}
-            initial={{ scale: 0, rotate: -40 }}
-            animate={{ scale: 1, rotate: 0 }}
-            exit={{ scale: 0, rotate: 40 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.35 }}
-          >
-            <RoundBadge
-              className={`size-36 ${onTeal ? "text-ink" : "text-teal"}`}
-              text="CHICAGO STREET • LAHORE • DHA PHASE 1 • "
+          {/* Handwritten callouts */}
+          <div className="pointer-events-none absolute left-[5%] top-[3%] z-30 text-white lg:left-[43%] lg:top-[22%]">
+            <AnimatePresence mode="wait">
+              <motion.div key={`a${i}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.4, delay: 0.3 }}>
+                <p className="font-script -rotate-12 text-[clamp(1.15rem,1.9vw,2rem)] leading-[1.05]">
+                  {s.notes[0][0]}
+                  <br />
+                  {s.notes[0][1]}
+                </p>
+                <Scribble className="ml-[34%] mt-1 w-12 lg:w-16" />
+              </motion.div>
+            </AnimatePresence>
+          </div>
+          <div className="pointer-events-none absolute right-[4%] top-[3%] z-30 text-white lg:right-[2%] lg:top-[30%]">
+            <AnimatePresence mode="wait">
+              <motion.div key={`b${i}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.4, delay: 0.45 }}>
+                <p className="font-script rotate-6 text-right text-[clamp(1.15rem,1.9vw,2rem)] leading-[1.05]">
+                  {s.notes[1][0]}
+                  <br />
+                  {s.notes[1][1]}
+                </p>
+                <Scribble flip className="ml-auto mr-[30%] mt-1 w-12 lg:w-16" />
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          <div className="absolute bottom-[10%] right-3 z-30 lg:bottom-auto lg:left-[38%] lg:right-auto lg:top-[62%]">
+            <Stamp
+              className="size-24 lg:size-32"
+              text="CHICAGO STREET ✦ DEEP DISH ✦ LAHORE ✦ "
               center={
-                <span className={`grid size-24 place-items-center rounded-full ${onTeal ? "bg-ink text-teal" : "bg-teal text-ink"}`}>
-                  <span>
-                    <span className="sign block text-[0.55rem]">{hasPricedSizes(item) ? "From" : "Only"}</span>
-                    <span className="display block text-2xl">{formatRs(item.price)}</span>
-                  </span>
+                <span className="leading-none">
+                  <span className="block text-[0.55rem] font-bold uppercase tracking-widest">{hasPricedSizes(item) ? "From" : "Only"}</span>
+                  <span className="display block text-xl lg:text-2xl">{formatRs(item.price)}</span>
                 </span>
               }
             />
-          </motion.div>
-        </AnimatePresence>
-      </div>
-
-      {/* Copy + CTAs */}
-      <div
-        className="absolute inset-x-0 bottom-0 z-40 pb-8 pt-16 transition-[background] duration-700 md:pb-10 md:pt-24"
-        style={{ background: onTeal ? "linear-gradient(to top, rgb(33 188 193 / .97) 35%, rgb(33 188 193 / .6) 70%, transparent)" : "linear-gradient(to top, rgb(0 0 0 / .88) 30%, rgb(0 0 0 / .45) 70%, transparent)" }}
-      >
-        <div className="mx-auto flex max-w-[1500px] flex-col gap-6 px-5 md:flex-row md:items-end md:justify-between md:px-10">
-          <div className="max-w-md">
-            <p className={`text-base leading-relaxed transition-colors md:text-lg ${onTeal ? "text-ink" : "text-paper/85"}`}>
-              Chicago-inspired deep-dish pizzas, indulgent burgers and bold flavours. Right here in Lahore.
-            </p>
-            <div className="mt-5 flex gap-2 md:mt-6 md:gap-3">
-              <Cta href={item.url} variant={onTeal ? "ink" : "teal"} icon={<ArrowUpRight className="size-4" />}>
-                Order Now
-              </Cta>
-              <Cta href="#menu" variant="ghost" className={onTeal ? "!text-ink !ring-ink/40" : ""} icon={<ArrowRight className="size-4" />}>
-                Explore Menu
-              </Cta>
-            </div>
           </div>
+        </div>
 
-          <div className="flex items-end gap-6">
-            <div className="hidden min-w-56 text-right md:block">
+        {/* Controls */}
+        <div className="relative z-30 mt-8 flex items-center justify-between gap-6 lg:absolute lg:bottom-[13%] lg:left-10 lg:mt-0 lg:w-[33%] xl:left-14">
+          <div className="min-w-0 flex-1">
+            <div className="flex items-baseline gap-3">
+              <span className="display text-2xl">0{i + 1}</span>
+              <span className="text-sm text-ink/60">/ 0{slides.length}</span>
               <AnimatePresence mode="wait">
-                <motion.div key={i} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.4 }}>
-                  <p className={`sign ${onTeal ? "text-ink" : "text-teal"}`}>0{i + 1} — {s.note}</p>
-                  <p className={`display mt-2 text-3xl ${onTeal ? "text-ink" : ""}`}>{item.name}</p>
-                  <p className={`mt-1 text-sm ${onTeal ? "text-ink/70" : "text-paper/70"}`}>{priceLabel(item)}</p>
-                </motion.div>
+                <motion.span key={i} initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -8 }} className="truncate text-sm font-semibold">
+                  {item.name}
+                </motion.span>
               </AnimatePresence>
             </div>
-            <div className="hidden items-center gap-2 md:flex">
-              <button type="button" onClick={() => go(i - 1)} aria-label="Previous dish" className={`grid size-12 place-items-center rounded-full ring-1 transition hover:bg-paper hover:text-ink ${onTeal ? "text-ink ring-ink/40" : "ring-paper/30"}`}>
-                <ChevronLeft className="size-5" />
-              </button>
-              <button type="button" onClick={() => go(i + 1)} aria-label="Next dish" className="grid size-12 place-items-center rounded-full bg-paper text-ink transition hover:bg-teal">
-                <ChevronRight className="size-5" />
-              </button>
+            <div className="mt-2 grid grid-cols-3 gap-2">
+              {slides.map((sl, n) => (
+                <button key={sl.id} type="button" onClick={() => go(n)} aria-label={`Show ${sl.short}`} aria-current={n === i} className="py-2">
+                  <span className="relative block h-[3px] overflow-hidden rounded-full bg-ink/15">
+                    {n === i && (
+                      <motion.span
+                        key={`${i}-${paused}`}
+                        className="absolute inset-y-0 left-0 bg-ink"
+                        initial={{ width: reduce || paused ? "100%" : "0%" }}
+                        animate={{ width: "100%" }}
+                        transition={{ duration: reduce || paused ? 0 : DURATION / 1000, ease: "linear" }}
+                      />
+                    )}
+                    {n < i && <span className="absolute inset-0 bg-ink/50" />}
+                  </span>
+                </button>
+              ))}
             </div>
           </div>
-        </div>
-
-        <div className="mx-auto mt-6 hidden max-w-[1500px] grid-cols-3 gap-3 px-5 md:grid md:px-10" role="tablist" aria-label="Choose a dish">
-          {slides.map((sl, n) => (
-            <button
-              key={sl.id}
-              type="button"
-              role="tab"
-              aria-selected={n === i}
-              onClick={() => go(n)}
-              className="group text-left"
-            >
-              <span className={`relative block h-[2px] overflow-hidden ${onTeal ? "bg-ink/20" : "bg-paper/20"}`}>
-                {n === i && (
-                  <motion.span
-                    key={`${i}-${paused}`}
-                    className={`absolute inset-y-0 left-0 ${onTeal ? "bg-ink" : "bg-teal"}`}
-                    initial={{ width: reduce || paused ? "100%" : "0%" }}
-                    animate={{ width: "100%" }}
-                    transition={{ duration: reduce || paused ? 0 : DURATION / 1000, ease: "linear" }}
-                  />
-                )}
-                {n < i && <span className="absolute inset-0 bg-paper/60" />}
-              </span>
-              <span className={`sign mt-3 block transition ${onTeal ? (n === i ? "text-ink" : "text-ink/50") : n === i ? "text-paper" : "text-paper/45 group-hover:text-paper/80"}`}>
-                0{n + 1} {sl.short}
-              </span>
+          <div className="flex shrink-0 gap-2">
+            <button type="button" onClick={() => go(i - 1)} aria-label="Previous dish" className="grid size-12 place-items-center rounded-full bg-white text-ink transition hover:bg-ink hover:text-white">
+              <ArrowLeft className="size-5" />
             </button>
-          ))}
+            <button type="button" onClick={() => go(i + 1)} aria-label="Next dish" className="grid size-12 place-items-center rounded-full bg-ink text-white transition hover:bg-white hover:text-ink">
+              <ArrowRight className="size-5" />
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Mobile dots */}
-      <div className="absolute inset-x-0 bottom-[27%] z-30 flex justify-center gap-2 md:hidden">
-        {slides.map((sl, n) => (
-          <button key={sl.id} type="button" aria-label={`Show ${sl.short}`} onClick={() => go(n)} className="p-2">
-            <span className={`block h-1.5 rounded-full transition-all ${n === i ? "w-7" : "w-1.5 opacity-40"} ${onTeal ? "bg-ink" : "bg-paper"}`} />
-          </button>
-        ))}
-      </div>
-
-      {/* Mobile slide label */}
-      <div className="absolute inset-x-0 top-[13%] z-30 flex justify-center md:hidden">
-        <p className="sign rounded-full bg-ink/70 px-4 py-2 text-teal backdrop-blur">
-          0{i + 1}/03 · {s.short} · {priceLabel(item)}
-        </p>
-      </div>
+      <svg aria-hidden viewBox="0 0 1440 80" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-px z-40 h-10 w-full text-white md:h-16">
+        <path fill="currentColor" d="M0 48c120-30 240-40 360-22s240 50 360 40 240-56 360-58 240 34 360 40v32H0z" />
+      </svg>
     </section>
   );
 }

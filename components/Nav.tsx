@@ -47,7 +47,7 @@ export default function Nav() {
             <Image src="/images/logo-black.png" alt="" aria-hidden width={924} height={269} className="logo-ink absolute inset-0 h-9 w-auto opacity-0 transition-opacity duration-500 md:h-11" />
           </a>
 
-          <ul className="hidden items-center gap-1 rounded-full bg-paper/[0.04] p-1 ring-1 ring-paper/10 backdrop-blur-md lg:flex">
+          <ul className="nav-links hidden items-center gap-1 rounded-full bg-white/10 p-1 ring-1 ring-white/15 backdrop-blur-md lg:flex">
             {links.map((l) => (
               <li key={l.href}>
                 <a href={l.href} className="block rounded-full px-5 py-2.5 text-[0.8rem] font-medium uppercase tracking-[0.14em] text-paper/80 transition hover:bg-paper/10 hover:text-paper">
@@ -64,7 +64,7 @@ export default function Nav() {
                 href={site.orderUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full bg-teal px-5 py-3 text-[0.8rem] font-bold uppercase tracking-[0.14em] text-ink transition hover:bg-paper"
+                className="nav-order group inline-flex items-center gap-2 rounded-full bg-teal px-5 py-3 text-[0.8rem] font-bold uppercase tracking-[0.14em] text-ink transition hover:bg-paper"
               >
                 Order Now <ArrowUpRight className="size-4 transition group-hover:rotate-45" />
               </a>
@@ -100,7 +100,6 @@ export default function Nav() {
             exit={{ clipPath: "circle(0% at calc(100% - 44px) 44px)" }}
             transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
           >
-            <div className="street-grid pointer-events-none absolute inset-0 opacity-60 mix-blend-multiply" />
             <ul className="relative mt-28 flex flex-1 flex-col justify-center gap-1 px-6">
               {links.map((l, i) => (
                 <li key={l.href} className="overflow-hidden">

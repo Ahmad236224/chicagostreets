@@ -4,7 +4,6 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Star } from "lucide-react";
 import { useEffect, useState } from "react";
 import { reviews, site } from "@/lib/site";
-import { SectionTag } from "./ui";
 
 export default function Reviews() {
   const [i, setI] = useState(0);
@@ -23,17 +22,17 @@ export default function Reviews() {
     <section
       id="reviews"
       aria-labelledby="reviews-title"
-      className="relative overflow-hidden bg-ink py-24 md:py-32"
+      className="relative overflow-hidden bg-ink py-24 text-white md:py-32"
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
     >
-      <span aria-hidden className="display pointer-events-none absolute -left-2 top-10 text-[34vw] leading-[0.6] text-teal/[0.08]">
+      <span aria-hidden className="display pointer-events-none absolute -left-2 top-10 text-[34vw] leading-[0.6] text-teal/20">
         “
       </span>
       <div className="relative mx-auto grid max-w-[1500px] grid-cols-1 gap-12 px-5 md:px-10 lg:grid-cols-[0.8fr_2fr]">
         <div>
-          <SectionTag n="07">What Lahore says</SectionTag>
+          <p className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-teal">07 — What Lahore says</p>
           <h2 id="reviews-title" className="display mt-6 text-6xl md:text-7xl">
             Word on <br /> the street.
           </h2>
@@ -45,7 +44,7 @@ export default function Reviews() {
                   <Star key={s} className={`size-4 ${s < Math.round(site.google.rating) ? "fill-current" : ""}`} />
                 ))}
               </span>
-              <span className="mt-1 flex items-center gap-1 text-sm text-paper/70 group-hover:text-paper">
+              <span className="mt-1 flex items-center gap-1 text-sm text-white/65 group-hover:text-white">
                 {site.google.count} Google reviews · DHA Phase 1 <ArrowUpRight className="size-3.5" />
               </span>
             </span>
@@ -63,10 +62,10 @@ export default function Reviews() {
                 </div>
                 <blockquote className="mt-6 text-3xl font-medium leading-tight tracking-tight md:text-[2.75rem]">“{r.quote}”</blockquote>
                 <figcaption className="mt-8 flex items-center gap-4">
-                  <span className="display grid size-12 place-items-center rounded-full bg-teal text-xl text-ink">{r.name[0]}</span>
+                  <span className="display grid size-12 place-items-center rounded-full bg-teal text-xl text-white">{r.name[0]}</span>
                   <span>
                     <span className="block font-semibold">{r.name}</span>
-                    <span className="sign text-paper/50">
+                    <span className="text-xs font-semibold uppercase tracking-[0.14em] text-white/50">
                       {r.meta} · {r.when}
                     </span>
                   </span>
@@ -75,24 +74,24 @@ export default function Reviews() {
             </AnimatePresence>
           </div>
 
-          <div className="mt-10 flex items-center justify-between border-t border-paper/10 pt-6">
+          <div className="mt-10 flex items-center justify-between border-t border-white/10 pt-6">
             <div className="flex gap-2">
               {reviews.map((_, n) => (
                 <button key={n} type="button" onClick={() => go(n)} aria-label={`Show review ${n + 1}`} aria-current={n === i} className="py-3">
-                  <span className={`block h-1 transition-all duration-500 ${n === i ? "w-12 bg-teal" : "w-6 bg-paper/25"}`} />
+                  <span className={`block h-1 transition-all duration-500 ${n === i ? "w-12 bg-teal" : "w-6 bg-white/25"}`} />
                 </button>
               ))}
             </div>
             <div className="flex gap-2">
-              <button type="button" onClick={() => go(i - 1)} aria-label="Previous review" className="grid size-12 place-items-center rounded-full ring-1 ring-paper/25 transition hover:bg-paper hover:text-ink">
+              <button type="button" onClick={() => go(i - 1)} aria-label="Previous review" className="grid size-12 place-items-center rounded-full ring-1 ring-white/25 transition hover:bg-white hover:text-ink">
                 <ArrowLeft className="size-5" />
               </button>
-              <button type="button" onClick={() => go(i + 1)} aria-label="Next review" className="grid size-12 place-items-center rounded-full bg-teal text-ink transition hover:bg-paper">
+              <button type="button" onClick={() => go(i + 1)} aria-label="Next review" className="grid size-12 place-items-center rounded-full bg-teal text-ink transition hover:bg-white">
                 <ArrowRight className="size-5" />
               </button>
             </div>
           </div>
-          <p className="mt-4 text-xs text-paper/40">Excerpts from public Google reviews of the DHA Phase 1 branch.</p>
+          <p className="mt-4 text-xs text-white/45">Excerpts from public Google reviews of the DHA Phase 1 branch.</p>
         </div>
       </div>
     </section>

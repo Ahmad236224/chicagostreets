@@ -5,31 +5,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Plus, Search, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { categories, formatRs, menu, optionSummary, priceLabel, ORDER_URL, type CategoryId, type MenuItem } from "@/lib/menu";
-import { SectionTag } from "./ui";
 
 type Filter = CategoryId | "all";
-
-function Thumb({ m, className = "" }: { m: MenuItem; className?: string }) {
-  if (m.image) {
-    return (
-      <div className={`relative overflow-hidden bg-ink ${className}`}>
-        <Image src={m.image} alt="" fill sizes="160px" quality={70} className="object-cover transition duration-700 group-hover:scale-110" />
-      </div>
-    );
-  }
-  const initials = m.name
-    .replace(/^The /, "")
-    .split(/\s+/)
-    .filter((w) => /^[A-Za-z]/.test(w))
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join("");
-  return (
-    <div className={`grid place-items-center bg-ink text-teal ${className}`} aria-hidden>
-      <span className="display text-3xl">{initials}</span>
-    </div>
-  );
-}
 
 function ItemModal({ m, onClose }: { m: MenuItem; onClose: () => void }) {
   const [single, setSingle] = useState<Record<string, number>>(() =>
@@ -70,7 +47,7 @@ function ItemModal({ m, onClose }: { m: MenuItem; onClose: () => void }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="item-title"
-        className="relative grid max-h-[92svh] w-full max-w-4xl grid-cols-1 overflow-hidden bg-paper text-ink md:grid-cols-2"
+        className="relative grid max-h-[92svh] w-full max-w-4xl grid-cols-1 overflow-hidden border border-ink bg-white text-ink md:grid-cols-2"
         initial={{ y: 60, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: 60, opacity: 0 }}
@@ -131,7 +108,7 @@ function ItemModal({ m, onClose }: { m: MenuItem; onClose: () => void }) {
             {m.options.length === 0 && <p className="text-ink/60">No options — straight to the good part.</p>}
           </div>
 
-          <div className="sticky bottom-0 border-t border-ink/10 bg-paper p-6 md:p-8">
+          <div className="sticky bottom-0 border-t border-ink/10 bg-white p-6 md:p-8">
             <div className="flex items-end justify-between">
               <span className="sign text-ink/60">Estimated total</span>
               <span className="display text-4xl">{formatRs(total)}</span>
@@ -140,7 +117,7 @@ function ItemModal({ m, onClose }: { m: MenuItem; onClose: () => void }) {
               href={m.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-teal py-4 text-sm font-bold uppercase tracking-[0.14em] text-ink transition hover:bg-ink hover:text-teal"
+              className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-teal py-4 text-sm font-bold uppercase tracking-[0.14em] text-white transition hover:bg-ink"
             >
               Order on Chicago Street <ArrowUpRight className="size-4" />
             </a>
@@ -152,20 +129,31 @@ function ItemModal({ m, onClose }: { m: MenuItem; onClose: () => void }) {
   );
 }
 
+const order: CategoryId[] = ["deep-dish-pizza", "burgers", "pizza", "appetizers", "fries", "sandwiches", "pasta", "wrap", "beverages", "sauces"];
+
+const panelImage: Partial<Record<CategoryId, string>> = {
+  "deep-dish-pizza": "/images/deep-dish-chicago-special.jpg",
+  burgers: "/images/molten-lava.jpg",
+  pizza: "/images/pizza-chicken-tikka.jpg",
+  appetizers: "/images/chicken-crispers.jpg",
+  fries: "/images/loaded-fries.jpg",
+  sandwiches: "/images/club-sandwich.jpg",
+  pasta: "/images/fettuccine-pasta.jpg",
+  wrap: "/images/chicken-crunch-wrap.jpg",
+};
+
 export default function Menu() {
   const [filter, setFilter] = useState<Filter>("all");
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<MenuItem | null>(null);
-  const listRef = useRef<HTMLDivElement>(null);
   const closeItem = useCallback(() => setOpen(null), []);
+  const listRef = useRef<HTMLDivElement>(null);
 
   const choose = (id: Filter) => {
     setFilter(id);
     requestAnimationFrame(() => {
       const el = listRef.current;
-      if (el && el.getBoundingClientRect().top < 0) {
-        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 150, behavior: "smooth" });
-      }
+      if (el && el.getBoundingClientRect().top < 0) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 200, behavior: "smooth" });
     });
   };
 
@@ -178,67 +166,73 @@ export default function Menu() {
     return () => window.removeEventListener("cs:category", on);
   }, []);
 
-  const results = useMemo(() => {
+  const groups = useMemo(() => {
     const term = q.trim().toLowerCase();
-    return menu.filter(
-      (m) =>
-        (filter === "all" || m.category === filter) &&
-        (!term ||
-          m.name.toLowerCase().includes(term) ||
-          categories.find((c) => c.id === m.category)!.name.toLowerCase().includes(term) ||
-          m.options.some((g) => g.values.some((v) => v.label.toLowerCase().includes(term)))),
-    );
+    return order
+      .map((id, n) => {
+        const cat = categories.find((c) => c.id === id)!;
+        const items = menu.filter(
+          (m) =>
+            m.category === id &&
+            (filter === "all" || filter === id) &&
+            (!term ||
+              m.name.toLowerCase().includes(term) ||
+              cat.name.toLowerCase().includes(term) ||
+              m.options.some((g) => g.values.some((v) => v.label.toLowerCase().includes(term)))),
+        );
+        return { ...cat, n: n + 1, items, total: menu.filter((m) => m.category === id).length };
+      })
+      .filter((g) => g.items.length);
   }, [filter, q]);
 
-  const groups = categories
-    .map((c) => ({ ...c, items: results.filter((m) => m.category === c.id) }))
-    .filter((g) => g.items.length);
+  const count = groups.reduce((a, g) => a + g.items.length, 0);
 
   return (
-    <section id="menu" aria-labelledby="menu-title" className="relative bg-paper text-ink">
-      <div className="mx-auto max-w-[1500px] px-5 pt-24 md:px-10 md:pt-32">
-        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+    <section id="menu" aria-labelledby="menu-title" className="relative bg-white text-ink">
+      <div className="mx-auto max-w-[1440px] px-5 pt-20 md:px-10 md:pt-28">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <SectionTag n="05" className="!text-ink [&>span]:bg-ink [&>span]:text-teal">
-              The full menu
-            </SectionTag>
-            <h2 id="menu-title" className="display mt-6 text-[18vw] lg:text-[10vw]">
-              The <span className="text-teal-deep">menu.</span>
+            <p className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-teal">06 — The full menu</p>
+            <h2 id="menu-title" className="display mt-5 text-[15vw] md:text-[8.6vw]">
+              What’s your <br />
+              <span className="text-teal">craving?</span>
             </h2>
           </div>
-          <p className="max-w-md text-ink/70">
-            Every item and price from Chicago Street’s own ordering site — {menu.length} items across {categories.length} categories. Tap any dish for sizes and add-ons.
+          <p className="max-w-xs text-[15px] leading-relaxed text-ink/70">
+            Every item and price from Chicago Street’s own ordering site. Tap a dish for sizes and add-ons, or the arrow to order it.
           </p>
         </div>
-      </div>
 
-      {/* Sticky controls */}
-      <div className="sticky top-[64px] z-30 mt-10 border-y border-ink/10 bg-paper/90 backdrop-blur-xl md:top-[72px]">
-        <div className="mx-auto flex max-w-[1500px] flex-col gap-3 px-5 py-3 md:flex-row md:items-center md:px-10">
-          <label className="relative flex items-center md:w-72 md:shrink-0">
-            <Search className="pointer-events-none absolute left-4 size-4 text-ink/50" />
-            <span className="sr-only">Search the menu</span>
-            <input
-              type="search"
-              value={q}
-              onChange={(e) => {
-                setQ(e.target.value);
-                if (e.target.value) setFilter("all");
-              }}
-              placeholder="Search burgers, ranch, fries…"
-              className="h-11 w-full rounded-full bg-ink/[0.06] pl-11 pr-4 text-sm outline-none ring-teal-deep placeholder:text-ink/45 focus:ring-2"
-            />
-          </label>
-          <div role="tablist" aria-label="Menu categories" className="no-scrollbar -mx-5 flex gap-1.5 overflow-x-auto px-5 md:mx-0 md:px-0">
-            {[{ id: "all" as const, name: "All" }, ...categories].map((c) => (
+        {/* Sticky tools */}
+        <div className="sticky top-[64px] z-30 mt-8 flex flex-col gap-3 border-y border-ink bg-white py-3.5 md:top-[72px]">
+          <div className="flex items-center justify-between gap-3">
+            <span className="whitespace-nowrap text-[11px] font-extrabold uppercase tracking-[0.13em]" aria-live="polite">
+              {count} item{count === 1 ? "" : "s"}
+            </span>
+            <label className="flex w-full max-w-[260px] items-center gap-2 border border-ink/50 px-3 py-2 focus-within:outline focus-within:outline-2 focus-within:outline-teal">
+              <Search className="size-4 shrink-0 text-ink/60" aria-hidden />
+              <span className="sr-only">Search the menu</span>
+              <input
+                type="search"
+                value={q}
+                onChange={(e) => {
+                  setQ(e.target.value);
+                  if (e.target.value) setFilter("all");
+                }}
+                placeholder="Find your favourite…"
+                className="min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-ink/45"
+              />
+            </label>
+          </div>
+          <div role="group" aria-label="Filter menu by category" className="no-scrollbar flex gap-1.5 overflow-x-auto">
+            {[{ id: "all" as const, name: "All items" }, ...order.map((id) => categories.find((c) => c.id === id)!)].map((c) => (
               <button
                 key={c.id}
                 type="button"
-                role="tab"
-                aria-selected={filter === c.id}
+                aria-pressed={filter === c.id}
                 onClick={() => choose(c.id)}
-                className={`shrink-0 rounded-full px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition ${
-                  filter === c.id ? "bg-ink text-teal" : "text-ink/70 hover:bg-ink/[0.06]"
+                className={`shrink-0 whitespace-nowrap border px-3.5 py-2.5 text-[11px] font-extrabold uppercase tracking-[0.04em] transition ${
+                  filter === c.id ? "border-ink bg-ink text-white" : "border-ink/30 hover:border-ink hover:bg-ink hover:text-white"
                 }`}
               >
                 {c.name}
@@ -246,52 +240,80 @@ export default function Menu() {
             ))}
           </div>
         </div>
-      </div>
 
-      <div ref={listRef} className="mx-auto min-h-[50vh] max-w-[1500px] px-5 pb-24 pt-6 md:px-10 md:pb-32">
-        <AnimatePresence mode="popLayout">
-          {groups.length === 0 && (
-            <motion.p key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="py-24 text-center text-ink/60">
-              Nothing matches “{q}”. Try “pizza”, “beef” or “fries”.
-            </motion.p>
-          )}
-          {groups.map((g) => (
-            <motion.div key={g.id} layout="position" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="pt-10">
-              <div className="flex items-baseline justify-between border-b-2 border-ink pb-3">
-                <h3 className="display text-4xl md:text-5xl">{g.name}</h3>
-                <span className="sign text-ink/50">{g.items.length} items</span>
-              </div>
-              <ul className="grid grid-cols-1 md:grid-cols-2 md:gap-x-10 xl:grid-cols-3">
-                {g.items.map((m) => (
-                  <li key={m.id} className="min-w-0 border-b border-ink/10">
-                    <button type="button" onClick={() => setOpen(m)} className="group flex w-full items-center gap-4 py-4 text-left">
-                      <Thumb m={m} className="size-20 shrink-0 md:size-24" />
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-lg font-semibold leading-tight transition group-hover:text-teal-deep">{m.name}</span>
-                        {optionSummary(m) && <span className="mt-1 block truncate text-sm text-ink/55">{optionSummary(m)}</span>}
-                        <span className="mt-2 block font-semibold">{priceLabel(m)}</span>
+        {/* Category blocks */}
+        <div ref={listRef} className="mt-7 grid gap-4 pb-6">
+          {groups.length === 0 && <p className="border border-dashed border-ink/40 p-9 text-center text-ink/60">No matching dishes. Try another search or category.</p>}
+          {groups.map((g) => {
+            const img = panelImage[g.id];
+            return (
+              <motion.section
+                key={g.id}
+                layout="position"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-5% 0px" }}
+                transition={{ duration: 0.55 }}
+                aria-label={g.name}
+                className="group/cat grid grid-cols-1 border border-ink md:min-h-[190px] md:grid-cols-[minmax(200px,31%)_1fr]"
+              >
+                <div className={`relative isolate flex min-h-[130px] flex-col justify-end overflow-hidden p-5 md:min-h-[180px] ${img ? "bg-ink text-white" : "bg-teal text-ink"}`}>
+                  {img && (
+                    <>
+                      <Image src={img} alt="" fill sizes="(min-width:768px) 31vw, 100vw" quality={70} className="-z-20 object-cover opacity-70 transition duration-500 group-hover/cat:scale-105" />
+                      <span className="absolute inset-0 -z-10 bg-ink/45" aria-hidden />
+                    </>
+                  )}
+                  <span className="absolute left-5 top-3.5 text-[10px] font-black tracking-[0.12em]">/ {String(g.n).padStart(2, "0")}</span>
+                  <h3 className="display text-[clamp(2.25rem,4vw,3.5rem)]">{g.name}</h3>
+                  <p className="mt-2 text-[10px] font-extrabold uppercase tracking-[0.12em]">
+                    {g.total} item{g.total === 1 ? "" : "s"}
+                  </p>
+                </div>
+                <ul className="grid min-w-0 grid-cols-1 content-center px-4 py-1 md:px-6">
+                  {g.items.map((m) => (
+                    <li key={m.id} className="flex min-h-[58px] min-w-0 items-center justify-between gap-3 border-b border-ink/10 py-3 last:border-b-0">
+                      <button type="button" onClick={() => setOpen(m)} className="min-w-0 flex-1 text-left">
+                        <span className="block text-[clamp(13px,1.5vw,16px)] font-extrabold leading-snug hover:text-teal-deep">{m.name}</span>
+                        {optionSummary(m) && <span className="mt-0.5 block truncate text-xs text-ink/50">{optionSummary(m)}</span>}
+                      </button>
+                      <span className="flex shrink-0 items-center gap-2.5 md:gap-4">
+                        <span className="whitespace-nowrap text-[13px] font-extrabold tabular-nums">{priceLabel(m)}</span>
+                        <button
+                          type="button"
+                          onClick={() => setOpen(m)}
+                          aria-label={`Sizes and add-ons for ${m.name}`}
+                          className="hidden size-[31px] place-items-center rounded-full border border-ink/40 transition hover:bg-ink hover:text-white sm:grid"
+                        >
+                          <Plus className="size-4" />
+                        </button>
+                        <a
+                          href={m.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Order ${m.name}`}
+                          className="grid size-[31px] place-items-center rounded-full border border-ink transition hover:border-teal hover:bg-teal hover:text-white"
+                        >
+                          <ArrowUpRight className="size-4" />
+                        </a>
                       </span>
-                      <span className="grid size-10 shrink-0 place-items-center rounded-full ring-1 ring-ink/20 transition group-hover:rotate-90 group-hover:bg-teal group-hover:ring-teal">
-                        <Plus className="size-4" />
-                        <span className="sr-only">View {m.name}</span>
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
-        </AnimatePresence>
+                    </li>
+                  ))}
+                </ul>
+              </motion.section>
+            );
+          })}
+        </div>
 
-        <div className="mt-16 flex flex-col items-center gap-4 text-center">
-          <p className="text-ink/60">Ready? Checkout happens on Chicago Street’s own ordering platform.</p>
+        <div className="flex flex-col items-start justify-between gap-5 pb-20 pt-4 text-xs leading-relaxed text-ink/60 md:flex-row md:items-center md:pb-28">
+          <span>Prices in PKR. “From” prices are the smallest size. Options, availability and final prices are confirmed on Chicago Street’s ordering site.</span>
           <a
             href={ORDER_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-ink px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-paper transition hover:bg-teal hover:text-ink"
+            className="inline-flex min-h-[49px] shrink-0 items-center gap-6 bg-ink px-5 text-xs font-black uppercase tracking-[0.06em] text-white transition hover:-translate-y-0.5 hover:bg-teal"
           >
-            Start your order <ArrowUpRight className="size-4" />
+            Order direct <ArrowUpRight className="size-4" />
           </a>
         </div>
       </div>

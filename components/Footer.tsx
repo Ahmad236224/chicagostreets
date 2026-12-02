@@ -14,7 +14,7 @@ const nav = [
 
 export default function Footer() {
   return (
-    <footer id="location" aria-labelledby="footer-title" className="relative bg-ink pb-28 md:pb-0">
+    <footer id="location" aria-labelledby="footer-title" className="relative bg-ink pb-28 text-white md:pb-0">
       <div className="mx-auto grid max-w-[1700px] grid-cols-1 lg:grid-cols-2">
         {/* Info */}
         <div className="px-5 py-20 md:px-10 lg:py-24">
