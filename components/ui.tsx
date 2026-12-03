@@ -33,10 +33,10 @@ export function Magnetic({ children, strength = 0.3, className = "" }: { childre
 type BtnProps = ComponentProps<"a"> & { variant?: "teal" | "ink" | "white" | "ghost" | "paper"; icon?: ReactNode };
 
 const variants = {
-  teal: "bg-teal text-ink hover:bg-ink hover:text-white",
-  ink: "bg-ink text-white hover:bg-white hover:text-ink",
-  white: "bg-white text-ink hover:bg-ink hover:text-white",
-  paper: "bg-white text-ink hover:bg-ink hover:text-white",
+  teal: "bg-teal text-white hover:bg-teal-dark",
+  ink: "bg-teal-dark text-white hover:bg-white hover:text-teal-dark",
+  white: "bg-white text-teal-dark hover:bg-teal-dark hover:text-white",
+  paper: "bg-white text-teal-dark hover:bg-teal-dark hover:text-white",
   ghost: "text-white ring-2 ring-inset ring-white/40 hover:bg-white hover:text-ink",
 };
 
@@ -117,7 +117,7 @@ export function Scribble({ className = "", flip = false }: { className?: string;
 export function Stamp({ text, center, className = "" }: { text: string; center: ReactNode; className?: string }) {
   const id = `stamp-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   return (
-    <div className={`relative grid place-items-center rounded-full bg-ink text-white ${className}`}>
+    <div className={`relative grid place-items-center rounded-full bg-teal-dark text-white ${className}`}>
       <svg viewBox="0 0 200 200" className="spin-slow absolute inset-0 size-full" aria-hidden>
         <defs>
           <path id={id} d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0" />

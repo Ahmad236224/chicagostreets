@@ -4,8 +4,10 @@
  * Source: https://now.menu/chicagostreet (direct ordering site), checked 2 Dec 2026.
  * Prices are the platform's base prices. Size/option prices are ADD-ONS on the
  * platform (e.g. Medium 7" shows "+ Rs 700"), so the total = base + add-on.
- * The platform publishes no item descriptions (except "Beef Burger" for The Mama Mia),
- * so none are invented here — cards describe items only with verified options.
+ * Prices, sizes and add-ons come ONLY from now.menu. Ingredient descriptions come from
+ * Chicago Street's own Foodpanda listing (checked 3 Dec 2026) — descriptions only, never
+ * Foodpanda prices. Items Foodpanda doesn't describe have no description (none invented).
+ * Firehouse / Mama Mia photos are from the Foodpanda listing (now.menu has none).
  */
 
 export const ORDER_URL = "https://now.menu/chicagostreet";
@@ -25,6 +27,8 @@ export type MenuItem = {
   /** Original restaurant photo in /public/images (only when the platform has one). */
   image?: string;
   description?: string;
+  /** Background-removed cut-out in /public/images/cut for showcase sections. */
+  cutout?: string;
   options: OptionGroup[];
   url: string;
 };
@@ -120,26 +124,26 @@ export const menu: MenuItem[] = [
   { id: 12146, name: "Cheezy Sticks", category: "appetizers", price: 599, image: "/images/cheezy-sticks.jpg", options: [sauceAddOn], url: item("cheezy-sticks-12146") },
 
   // Burgers
-  { id: 12147, name: "Chicago Special Molten Lava", category: "burgers", price: 799, image: "/images/molten-lava.jpg", options: [beefOrChicken, burgerAddOns], url: item("chicago-special-molten-lava-12147") },
-  { id: 12148, name: "Smoke House", category: "burgers", price: 799, image: "/images/smoke-house.jpg", options: [beefOrChicken, burgerAddOns], url: item("smoke-house-12148") },
+  { id: 12147, description: "Grilled chicken or beef patty, crispy onion rings, topped with cheese sticks.", cutout: "/images/cut/molten-lava-sq.png", name: "Chicago Special Molten Lava", category: "burgers", price: 799, image: "/images/molten-lava.jpg", options: [beefOrChicken, burgerAddOns], url: item("chicago-special-molten-lava-12147") },
+  { id: 12148, description: "Smashed chicken or beef patty with bologna slice, crispy onion rings, BBQ sauce & cheese slice.", cutout: "/images/cut/smoke-house-sq.png", name: "Smoke House", category: "burgers", price: 799, image: "/images/smoke-house.jpg", options: [beefOrChicken, burgerAddOns], url: item("smoke-house-12148") },
   {
-    id: 12149, name: "The Firehouse", category: "burgers", price: 599,
+    id: 12149, description: "Homemade grilled chicken or beef patty with caramelised onion, mushroom & cheese slice.", cutout: "/images/cut/firehouse.png", name: "The Firehouse", category: "burgers", price: 599, image: "/images/firehouse.jpg",
     options: [{ name: "Option", kind: "single", values: [{ label: "Beef", add: 0 }, { label: "Chicken", add: 51 }] }, burgerAddOns],
     url: item("the-firehouse-12149"),
   },
   {
-    id: 12150, name: "The Mama Mia", category: "burgers", price: 650, description: "Beef Burger",
+    id: 12150, description: "Juicy grilled beef patty, lettuce, tomato & cheese slice, topped with a half-fried egg.", cutout: "/images/cut/mama-mia.png", name: "The Mama Mia", category: "burgers", price: 650, image: "/images/mama-mia.jpg",
     options: [{ name: "Add ons", kind: "multi", values: [...burgerAddOns.values, { label: "Extra Beef Patty", add: 189 }] }],
     url: item("the-mama-mia-12150"),
   },
-  { id: 12151, name: "Stuffed Chicken Burger", category: "burgers", price: 699, image: "/images/stuffed-chicken-burger.jpg", options: [burgerAddOns], url: item("stuffed-chicken-burger-12151") },
-  { id: 12152, name: "Crunch Chicken Burger", category: "burgers", price: 499, image: "/images/crunch-chicken-burger.jpg", options: [burgerAddOns], url: item("crunch-chicken-burger-12152") },
+  { id: 12151, description: "Tender chicken fillet stuffed with cheese, jalapeños & black olives, with crunchy lettuce.", cutout: "/images/cut/stuffed-chicken-burger-sq.png", name: "Stuffed Chicken Burger", category: "burgers", price: 699, image: "/images/stuffed-chicken-burger.jpg", options: [burgerAddOns], url: item("stuffed-chicken-burger-12151") },
+  { id: 12152, description: "Crispy-coated Thai boneless fillet, cheese slice & the house special sauce.", cutout: "/images/cut/crunch-chicken-burger-sq.png", name: "Crunch Chicken Burger", category: "burgers", price: 499, image: "/images/crunch-chicken-burger.jpg", options: [burgerAddOns], url: item("crunch-chicken-burger-12152") },
 
   // Deep Dish
-  { id: 12153, name: "Chicago Special Deep Dish Pizza", category: "deep-dish-pizza", price: 649, image: "/images/deep-dish-chicago-special.jpg", options: [deepDishSizes], url: item("chicago-special-deep-dish-pizza-12153") },
-  { id: 12154, name: "Spicy Barbeque Deep Dish Pizza", category: "deep-dish-pizza", price: 649, image: "/images/deep-dish-spicy-bbq.jpg", options: [deepDishSizes], url: item("spicy-barbeque-deep-dish-pizza-12154") },
-  { id: 12155, name: "Ranch Deep Dish Pizza", category: "deep-dish-pizza", price: 649, image: "/images/deep-dish-ranch.jpg", options: [deepDishSizes], url: item("ranch-deep-dish-pizza-12155") },
-  { id: 12156, name: "Peri Peri Deep Dish Pizza", category: "deep-dish-pizza", price: 649, image: "/images/deep-dish-peri-peri.jpg", options: [deepDishSizes], url: item("peri-peri-deep-dish-pizza-12156") },
+  { id: 12153, description: "Homemade chicken in garlic butter & herb sauce, mushrooms and premium cheese.", cutout: "/images/cut/deep-dish-chicago-special.png", name: "Chicago Special Deep Dish Pizza", category: "deep-dish-pizza", price: 649, image: "/images/deep-dish-chicago-special.jpg", options: [deepDishSizes], url: item("chicago-special-deep-dish-pizza-12153") },
+  { id: 12154, description: "Oven-roasted chicken breast, green chillies & quality cheese.", name: "Spicy Barbeque Deep Dish Pizza", category: "deep-dish-pizza", price: 649, image: "/images/deep-dish-spicy-bbq.jpg", options: [deepDishSizes], url: item("spicy-barbeque-deep-dish-pizza-12154") },
+  { id: 12155, description: "Chicken chunks & premium cheese, topped with homemade creamy ranch.", name: "Ranch Deep Dish Pizza", category: "deep-dish-pizza", price: 649, image: "/images/deep-dish-ranch.jpg", options: [deepDishSizes], url: item("ranch-deep-dish-pizza-12155") },
+  { id: 12156, description: "Homemade chicken with peri peri sauce, mushrooms, chilli flakes & premium cheese.", name: "Peri Peri Deep Dish Pizza", category: "deep-dish-pizza", price: 649, image: "/images/deep-dish-peri-peri.jpg", options: [deepDishSizes], url: item("peri-peri-deep-dish-pizza-12156") },
   {
     id: 12179, name: "Half & Half Deep Dish", category: "deep-dish-pizza", price: 649,
     options: [{ name: "Pizza flavours", kind: "single", values: ["Chicago Special", "Spicy Barbeque", "Ranch", "Peri Peri"].map((label) => ({ label, add: 0 })) }],
@@ -147,26 +151,26 @@ export const menu: MenuItem[] = [
   },
 
   // Sandwiches
-  { id: 12157, name: "Club Sandwich", category: "sandwiches", price: 599, image: "/images/club-sandwich.jpg", options: [sandwichAddOns], url: item("club-sandwich-12157") },
-  { id: 12158, name: "Chicago Special Sandwich", category: "sandwiches", price: 599, image: "/images/chicago-special-sandwich.jpg", options: [sandwichAddOns], url: item("chicago-special-sandwich-12158") },
+  { id: 12157, description: "Three layers of toasted bread, iceberg, tomato, grilled chicken, egg & cheese with mustard mayo. Served with fries.", name: "Club Sandwich", category: "sandwiches", price: 599, image: "/images/club-sandwich.jpg", options: [sandwichAddOns], url: item("club-sandwich-12157") },
+  { id: 12158, description: "Three layers of toasted bread, sautéed vegetables, special chicken breast, cheese & homemade honey mustard.", name: "Chicago Special Sandwich", category: "sandwiches", price: 599, image: "/images/chicago-special-sandwich.jpg", options: [sandwichAddOns], url: item("chicago-special-sandwich-12158") },
 
   // Pizza
-  { id: 12159, name: "Chicken Tikka Pizza", category: "pizza", price: 599, image: "/images/pizza-chicken-tikka.jpg", options: [pizzaSizes, sauceAddOn, pizzaCheese], url: item("chicken-tikka-pizza-12159") },
-  { id: 12160, name: "Cheese Lover Pizza", category: "pizza", price: 599, image: "/images/pizza-cheese-lover.jpg", options: [pizzaSizes, sauceAddOn, pizzaCheese], url: item("cheese-lover-pizza-12160") },
-  { id: 12161, name: "Chicago Special Pizza", category: "pizza", price: 599, image: "/images/pizza-chicago-special.jpg", options: [pizzaSizes, sauceAddOn, pizzaCheese], url: item("chicago-special-pizza-12161") },
+  { id: 12159, description: "Tomato sauce, tikka chicken, capsicum, onion, mushrooms, black olives & premium cheese.", name: "Chicken Tikka Pizza", category: "pizza", price: 599, image: "/images/pizza-chicken-tikka.jpg", options: [pizzaSizes, sauceAddOn, pizzaCheese], url: item("chicken-tikka-pizza-12159") },
+  { id: 12160, description: "Tomato sauce with mozzarella, cheddar, cottage & parmesan.", name: "Cheese Lover Pizza", category: "pizza", price: 599, image: "/images/pizza-cheese-lover.jpg", options: [pizzaSizes, sauceAddOn, pizzaCheese], url: item("cheese-lover-pizza-12160") },
+  { id: 12161, description: "Homemade marinara, chicken chunks, sausages, mushrooms, jalapeños, capsicum, onion, tomato, black olives & premium cheese.", name: "Chicago Special Pizza", category: "pizza", price: 599, image: "/images/pizza-chicago-special.jpg", options: [pizzaSizes, sauceAddOn, pizzaCheese], url: item("chicago-special-pizza-12161") },
   { id: 12162, name: "Spicy Barbeque Pizza", category: "pizza", price: 599, image: "/images/pizza-spicy-bbq.jpg", options: [pizzaSizes, sauceAddOn, pizzaCheese], url: item("spicy-barbeque-pizza-12162") },
 
   // Pasta
-  { id: 12163, name: "Fettuccine Pasta", category: "pasta", price: 649, image: "/images/fettuccine-pasta.jpg", options: [], url: item("fettuccine-pasta-12163") },
+  { id: 12163, description: "Fettuccine in a homemade creamy sauce with chicken & cheese.", name: "Fettuccine Pasta", category: "pasta", price: 649, image: "/images/fettuccine-pasta.jpg", options: [], url: item("fettuccine-pasta-12163") },
 
   // Wrap
-  { id: 12165, name: "Chicago Chicken Crunch Wrap", category: "wrap", price: 599, image: "/images/chicken-crunch-wrap.jpg", options: [sauceAddOn, { name: "Add ons", kind: "multi", values: [{ label: "Fries", add: 70 }] }], url: item("chicago-chicken-crunch-wrap-12165") },
+  { id: 12165, description: "Crunchy chicken strips, fries, iceberg, jalapeño & black olives.", name: "Chicago Chicken Crunch Wrap", category: "wrap", price: 599, image: "/images/chicken-crunch-wrap.jpg", options: [sauceAddOn, { name: "Add ons", kind: "multi", values: [{ label: "Fries", add: 70 }] }], url: item("chicago-chicken-crunch-wrap-12165") },
 
   // Fries
   { id: 12166, name: "Plain Fries", category: "fries", price: 249, options: [sauceAddOn], url: item("plain-fries-12166") },
-  { id: 12167, name: "Masala Fries", category: "fries", price: 280, options: [sauceAddOn], url: item("masala-fries-12167") },
-  { id: 12168, name: "Garlic Mayo Fries", category: "fries", price: 349, options: [sauceAddOn], url: item("garlic-mayo-fries-12168") },
-  { id: 12169, name: "Loaded Fries", category: "fries", price: 599, image: "/images/loaded-fries.jpg", options: [sauceAddOn], url: item("loaded-fries-12169") },
+  { id: 12167, description: "Fries tossed in masala. Serves 1.", name: "Masala Fries", category: "fries", price: 280, options: [sauceAddOn], url: item("masala-fries-12167") },
+  { id: 12168, description: "Hot fries drenched in garlic mayo.", name: "Garlic Mayo Fries", category: "fries", price: 349, options: [sauceAddOn], url: item("garlic-mayo-fries-12168") },
+  { id: 12169, description: "Masala loaded fries. Serves 1.", cutout: "/images/cut/loaded-fries-plate.png", name: "Loaded Fries", category: "fries", price: 599, image: "/images/loaded-fries.jpg", options: [sauceAddOn], url: item("loaded-fries-12169") },
 
   // Beverages
   { id: 12170, name: "Cold Drink", category: "beverages", price: 99, options: [{ name: "Size", kind: "single", values: [{ label: "350 ml", add: 0 }, { label: "500 ml", add: 20 }, { label: "1.5 litre", add: 100 }] }], url: item("cold-drink-12170") },

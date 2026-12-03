@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { byId, formatRs, hasPricedSizes } from "@/lib/menu";
 import { Cta, Scribble, Stamp } from "./ui";
+import { useCart } from "@/lib/cart";
 
 type Slide = {
   id: number;
@@ -18,7 +19,7 @@ type Slide = {
 const slides: Slide[] = [
   { id: 12153, short: "Deep Dish", word: "Deep", notes: [["Chicago-style", "deep dish"], ["Pull it", "long"]], lift: 0 },
   { id: 12147, short: "Molten Lava", word: "Melt", notes: [["The Chicago", "Special"], ["Beef or", "chicken"]], lift: 9 },
-  { id: 12169, short: "Loaded Fries", word: "Load", notes: [["Loaded", "& loud"], ["Add a dip", "from Rs 59"]], lift: 12 },
+  { id: 12169, short: "Loaded Fries", word: "Load", notes: [["Loaded", "& loud"], ["Add a dip", "from Rs 59"]], lift: 16 },
 ];
 
 const DURATION = 6500;
@@ -54,8 +55,16 @@ function PizzaPull({ reduce }: { reduce: boolean | null }) {
 
 function Product({ slide, reduce }: { slide: Slide; reduce: boolean | null }) {
   if (slide.id === 12153) return <PizzaPull reduce={reduce} />;
-  const src = slide.id === 12147 ? "/images/cut/molten-lava.png" : "/images/cut/loaded-fries.png";
-  return <Image src={src} alt={byId(slide.id).name} fill sizes="(min-width:1024px) 44vw, 80vw" quality={80} className="object-contain" />;
+  if (slide.id === 12169)
+    return (
+      <div className="absolute inset-[6%] top-auto aspect-square">
+        <motion.div className="relative size-full" animate={reduce ? undefined : { rotate: 360 }} transition={{ duration: 60, repeat: Infinity, ease: "linear" }}>
+          <Image src="/images/cut/loaded-fries-plate.png" alt={byId(slide.id).name} fill sizes="(min-width:1024px) 40vw, 76vw" quality={80} className="object-contain" />
+        </motion.div>
+        <span className="pointer-events-none absolute inset-[-3%] rounded-full border-2 border-dashed border-white/50" aria-hidden />
+      </div>
+    );
+  return <Image src="/images/cut/molten-lava.png" alt={byId(slide.id).name} fill sizes="(min-width:1024px) 44vw, 80vw" quality={80} className="object-contain" />;
 }
 
 export default function Hero() {
@@ -78,6 +87,7 @@ export default function Hero() {
 
   const s = slides[i];
   const item = byId(s.id);
+  const { view } = useCart();
 
   return (
     <section
@@ -85,7 +95,7 @@ export default function Hero() {
       ref={ref}
       aria-roledescription="carousel"
       aria-label="Signature dishes"
-      className="relative overflow-hidden bg-teal text-ink"
+      className="relative overflow-hidden bg-teal text-teal-dark"
       onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
       onPointerLeave={() => setPaused(false)}
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
@@ -97,19 +107,23 @@ export default function Hero() {
       <div className="relative mx-auto flex min-h-[100svh] max-w-[1600px] flex-col px-5 pb-24 pt-24 md:px-10 lg:block lg:h-[100svh] lg:min-h-[700px] lg:pb-0 lg:pt-0">
         {/* Copy */}
         <div className="relative z-30 lg:absolute lg:left-10 lg:top-[19%] lg:w-[40%] xl:left-14">
-          <p className="text-[0.68rem] font-bold uppercase tracking-[0.3em] text-ink">Deep dish · Big bites · DHA Phase 1</p>
+          <p className="text-[0.7rem] font-bold uppercase tracking-[0.28em] text-teal-dark">Deep dish · Big bites · DHA Phase 1</p>
           <h1 className="display mt-4 text-[18vw] text-white sm:text-[14vw] lg:text-[clamp(5rem,8.4vw,9.5rem)]">
             <span className="block">Go deep.</span>
             <span className="block">Eat big.</span>
             <span className="sr-only"> Chicago Street — deep-dish pizza and burgers in DHA Phase 1, Lahore.</span>
           </h1>
-          <p className="mt-5 max-w-sm text-base leading-relaxed text-ink/80 lg:text-lg">
+          <p className="mt-5 max-w-sm text-base font-medium leading-relaxed text-teal-dark lg:text-lg">
             Chicago-inspired deep-dish pizzas, indulgent burgers and bold flavours. Right here in Lahore.
           </p>
           <div className="mt-7 flex gap-2 sm:gap-3">
-            <Cta href={item.url} variant="ink" icon={<ArrowUpRight className="size-4" />}>
-              Order Now
-            </Cta>
+            <button
+              type="button"
+              onClick={() => view(item.id)}
+              className="group inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-full bg-teal-dark px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] text-white transition hover:bg-white hover:text-teal-dark sm:px-6 sm:text-sm"
+            >
+              Order {s.short} <ArrowUpRight className="size-4 transition group-hover:rotate-45" />
+            </button>
             <Cta href="#menu" variant="white" icon={<ArrowRight className="size-4" />}>
               Explore Menu
             </Cta>
@@ -122,7 +136,7 @@ export default function Hero() {
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.span
                 key={s.word}
-                className="display block text-[44vw] leading-[0.8] text-ink/[0.09] lg:text-[29vw]"
+                className="display block text-[44vw] leading-[0.8] text-white/[0.16] lg:text-[29vw]"
                 initial={reduce ? { opacity: 0 } : { y: "40%", opacity: 0 }}
                 animate={{ y: "0%", opacity: 1 }}
                 exit={reduce ? { opacity: 0 } : { y: "-30%", opacity: 0 }}
@@ -197,7 +211,7 @@ export default function Hero() {
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline gap-3">
               <span className="display text-2xl">0{i + 1}</span>
-              <span className="text-sm text-ink/60">/ 0{slides.length}</span>
+              <span className="text-sm text-teal-dark/60">/ 0{slides.length}</span>
               <AnimatePresence mode="wait">
                 <motion.span key={i} initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -8 }} className="truncate text-sm font-semibold">
                   {item.name}
@@ -207,27 +221,27 @@ export default function Hero() {
             <div className="mt-2 grid grid-cols-3 gap-2">
               {slides.map((sl, n) => (
                 <button key={sl.id} type="button" onClick={() => go(n)} aria-label={`Show ${sl.short}`} aria-current={n === i} className="py-2">
-                  <span className="relative block h-[3px] overflow-hidden rounded-full bg-ink/15">
+                  <span className="relative block h-[3px] overflow-hidden rounded-full bg-teal-dark/15">
                     {n === i && (
                       <motion.span
                         key={`${i}-${paused}`}
-                        className="absolute inset-y-0 left-0 bg-ink"
+                        className="absolute inset-y-0 left-0 bg-teal-dark"
                         initial={{ width: reduce || paused ? "100%" : "0%" }}
                         animate={{ width: "100%" }}
                         transition={{ duration: reduce || paused ? 0 : DURATION / 1000, ease: "linear" }}
                       />
                     )}
-                    {n < i && <span className="absolute inset-0 bg-ink/50" />}
+                    {n < i && <span className="absolute inset-0 bg-teal-dark/50" />}
                   </span>
                 </button>
               ))}
             </div>
           </div>
           <div className="flex shrink-0 gap-2">
-            <button type="button" onClick={() => go(i - 1)} aria-label="Previous dish" className="grid size-12 place-items-center rounded-full bg-white text-ink transition hover:bg-ink hover:text-white">
+            <button type="button" onClick={() => go(i - 1)} aria-label="Previous dish" className="grid size-12 place-items-center rounded-full bg-white text-teal-dark transition hover:bg-teal-dark hover:text-white">
               <ArrowLeft className="size-5" />
             </button>
-            <button type="button" onClick={() => go(i + 1)} aria-label="Next dish" className="grid size-12 place-items-center rounded-full bg-ink text-white transition hover:bg-white hover:text-ink">
+            <button type="button" onClick={() => go(i + 1)} aria-label="Next dish" className="grid size-12 place-items-center rounded-full bg-teal-dark text-white transition hover:bg-white hover:text-teal-dark">
               <ArrowRight className="size-5" />
             </button>
           </div>

@@ -1,13 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, DM_Sans, JetBrains_Mono, Kalam } from "next/font/google";
+import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { site, flagship, branches } from "@/lib/site";
 import { menu, categories, formatRs } from "@/lib/menu";
 
-const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton", display: "swap" });
-const dm = DM_Sans({ subsets: ["latin"], variable: "--font-dm", display: "swap" });
-const script = Kalam({ weight: "700", subsets: ["latin"], variable: "--font-script-face", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono-face", display: "swap", weight: ["500"] });
+const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap", axes: ["opsz", "SOFT", "WONK"], style: ["normal", "italic"] });
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
 
 const description =
   "Chicago-inspired deep-dish pizzas, indulgent burgers and bold flavours in DHA Phase 1, Lahore. Explore the full menu and order online from Chicago Street.";
@@ -91,7 +89,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${anton.variable} ${dm.variable} ${mono.variable} ${script.variable}`}>
+    <html lang="en" className={`${fraunces.variable} ${jakarta.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {children}
