@@ -11,7 +11,7 @@ npm run build    # production build (fully static)
 npm start
 ```
 
-Stack: Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Motion (Framer Motion) · GSAP ScrollTrigger · Lucide.
+Stack: Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Motion (Framer Motion) · Lucide.
 
 ## Sections (one page)
 
@@ -23,13 +23,13 @@ Design: Fraunces (display) + Plus Jakarta Sans (text); turquoise `#1abac1`, whit
 
 ## Data — where it comes from
 
-- `lib/menu.ts` — every item, price, size and add-on, taken from the restaurant's own ordering site <https://now.menu/chicagostreet> on 2 Dec 2026. Size prices on that platform are **add-ons** (e.g. Medium 7" = `+ Rs 700`), so totals are base + add-on. The platform has no item descriptions, so none were invented.
+- `lib/menu.ts` — every item, price, size and add-on, taken from the restaurant's own ordering site <https://now.menu/chicagostreet> on 2 Dec 2026. Size prices on that platform are **add-ons** (e.g. Medium 7" = `+ Rs 700`), so totals are base + add-on. That platform has no item descriptions.
 - `lib/site.ts` — address, phone, hours and coordinates (now.menu); branch addresses (Google Maps) cross-checked against the phone numbers in the Instagram bio; Google rating 4.1 from 572 reviews; review excerpts are genuine public Google reviews.
 - Ingredient descriptions and the Firehouse / Mama Mia photos come from Chicago Street's Foodpanda listing (descriptions only — never Foodpanda prices).
 
 ## Images
 
-`public/images/*` are the restaurant's own photos from now.menu (resized). `public/images/cut/*` are background-removed versions (made locally with `rembg`). The Firehouse, Mama Mia, plain/masala/garlic-mayo fries, drinks, sauces and Half & Half have no photo on the platform, so they use typographic tiles.
+`public/images/*` are the restaurant's own photos from now.menu (resized). `public/images/cut/*` are background-removed versions (made locally with `rembg`). `firehouse.jpg` and `mama-mia.jpg` come from the Foodpanda listing (Foodpanda reuses the Smoke House photo for the Firehouse — ask the client for a real one). Plain/masala/garlic-mayo fries, drinks, sauces and Half & Half have no photo anywhere, so they use lettered tiles.
 
 **Before going live:** get Chicago Street's written permission to use their photography and brand, and ask them for higher-resolution interior/storefront photos (the only interior image available is 767px).
 
