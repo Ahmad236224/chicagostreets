@@ -8,6 +8,7 @@
  * Chicago Street's own Foodpanda listing (checked 3 Dec 2026) — descriptions only, never
  * Foodpanda prices. Items Foodpanda doesn't describe have no description (none invented).
  * Firehouse / Mama Mia photos are from the Foodpanda listing (now.menu has none).
+ * Beverage photos are AI-generated representative images (the restaurant has none) — replace with real shots.
  */
 
 export const ORDER_URL = "https://now.menu/chicagostreet";
@@ -145,7 +146,7 @@ export const menu: MenuItem[] = [
   { id: 12155, description: "Chicken chunks & premium cheese, topped with homemade creamy ranch.", name: "Ranch Deep Dish Pizza", category: "deep-dish-pizza", price: 649, image: "/images/deep-dish-ranch.jpg", options: [deepDishSizes], url: item("ranch-deep-dish-pizza-12155") },
   { id: 12156, description: "Homemade chicken with peri peri sauce, mushrooms, chilli flakes & premium cheese.", name: "Peri Peri Deep Dish Pizza", category: "deep-dish-pizza", price: 649, image: "/images/deep-dish-peri-peri.jpg", options: [deepDishSizes], url: item("peri-peri-deep-dish-pizza-12156") },
   {
-    id: 12179, name: "Half & Half Deep Dish", category: "deep-dish-pizza", price: 649,
+    id: 12179, name: "Half & Half Deep Dish", category: "deep-dish-pizza", price: 649, image: "/images/half-half.jpg",
     options: [{ name: "Pizza flavours", kind: "single", values: ["Chicago Special", "Spicy Barbeque", "Ranch", "Peri Peri"].map((label) => ({ label, add: 0 })) }],
     url: item("half-half-deep-dish-12179"),
   },
@@ -167,16 +168,16 @@ export const menu: MenuItem[] = [
   { id: 12165, description: "Crunchy chicken strips, fries, iceberg, jalapeño & black olives.", name: "Chicago Chicken Crunch Wrap", category: "wrap", price: 599, image: "/images/chicken-crunch-wrap.jpg", options: [sauceAddOn, { name: "Add ons", kind: "multi", values: [{ label: "Fries", add: 70 }] }], url: item("chicago-chicken-crunch-wrap-12165") },
 
   // Fries
-  { id: 12166, name: "Plain Fries", category: "fries", price: 249, options: [sauceAddOn], url: item("plain-fries-12166") },
+  { id: 12166, name: "Plain Fries", category: "fries", price: 249, image: "/images/plain-fries.jpg", options: [sauceAddOn], url: item("plain-fries-12166") },
   { id: 12167, description: "Fries tossed in masala. Serves 1.", name: "Masala Fries", category: "fries", price: 280, options: [sauceAddOn], url: item("masala-fries-12167") },
   { id: 12168, description: "Hot fries drenched in garlic mayo.", name: "Garlic Mayo Fries", category: "fries", price: 349, options: [sauceAddOn], url: item("garlic-mayo-fries-12168") },
   { id: 12169, description: "Masala loaded fries. Serves 1.", cutout: "/images/cut/loaded-fries-plate.png", name: "Loaded Fries", category: "fries", price: 599, image: "/images/loaded-fries.jpg", options: [sauceAddOn], url: item("loaded-fries-12169") },
 
   // Beverages
-  { id: 12170, name: "Cold Drink", category: "beverages", price: 99, options: [{ name: "Size", kind: "single", values: [{ label: "350 ml", add: 0 }, { label: "500 ml", add: 20 }, { label: "1.5 litre", add: 100 }] }], url: item("cold-drink-12170") },
-  { id: 12171, name: "Water", category: "beverages", price: 99, options: [{ name: "Size", kind: "single", values: [{ label: "500 ml", add: 0 }, { label: "1.5 litre", add: 41 }] }], url: item("water-12171") },
-  { id: 12172, name: "Mint Margarita", category: "beverages", price: 249, options: [], url: item("mint-margarita-12172") },
-  { id: 12173, name: "Oreo Shake", category: "beverages", price: 349, options: [], url: item("oreo-shake-12173") },
+  { id: 12170, name: "Cold Drink", category: "beverages", price: 99, image: "/images/cold-drink.jpg", options: [{ name: "Size", kind: "single", values: [{ label: "350 ml", add: 0 }, { label: "500 ml", add: 20 }, { label: "1.5 litre", add: 100 }] }], url: item("cold-drink-12170") },
+  { id: 12171, name: "Water", category: "beverages", price: 99, image: "/images/water.jpg", options: [{ name: "Size", kind: "single", values: [{ label: "500 ml", add: 0 }, { label: "1.5 litre", add: 41 }] }], url: item("water-12171") },
+  { id: 12172, name: "Mint Margarita", category: "beverages", price: 249, image: "/images/mint-margarita.jpg", options: [], url: item("mint-margarita-12172") },
+  { id: 12173, name: "Oreo Shake", category: "beverages", price: 349, image: "/images/oreo-shake.jpg", options: [], url: item("oreo-shake-12173") },
 
   // Sauces
   { id: 12174, name: "Garlic Mayo", category: "sauces", price: 59, options: [], url: item("garlic-mayo-12174") },

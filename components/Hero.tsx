@@ -104,25 +104,27 @@ export default function Hero() {
         if (Math.abs(dx) > 50) go(dx < 0 ? i + 1 : i - 1);
       }}
     >
-      <div className="relative mx-auto flex min-h-[100svh] max-w-[1600px] flex-col px-5 pb-24 pt-24 md:px-10 lg:block lg:h-[100svh] lg:min-h-[700px] lg:pb-0 lg:pt-0">
+      <div className="relative mx-auto flex min-h-[100svh] max-w-[1600px] flex-col px-5 pb-16 pt-24 sm:pt-28 md:px-10 lg:block lg:h-[100svh] lg:min-h-[700px] lg:pb-0 lg:pt-0">
         {/* Copy */}
-        <div className="relative z-30 lg:absolute lg:left-10 lg:top-[19%] lg:w-[40%] xl:left-14">
-          <p className="text-[0.7rem] font-bold uppercase tracking-[0.28em] text-teal-dark">Deep dish · Big bites · DHA Phase 1</p>
-          <h1 className="display mt-4 text-[18vw] text-white sm:text-[14vw] lg:text-[clamp(5rem,8.4vw,9.5rem)]">
+        <div className="contents lg:absolute lg:left-10 lg:top-[19%] lg:z-30 lg:block lg:w-[40%] xl:left-14">
+          <p className="relative z-30 order-1 text-[0.62rem] font-bold uppercase tracking-[0.2em] text-teal-dark sm:text-[0.7rem] sm:tracking-[0.28em]">Deep dish · Big bites · DHA Phase 1</p>
+          <h1 className="display relative z-30 order-2 mt-3 text-[17vw] text-white sm:text-[12vw] lg:mt-4 lg:text-[clamp(5rem,8.4vw,9.5rem)]">
             <span className="block">Go deep.</span>
             <span className="block">Eat big.</span>
             <span className="sr-only"> Chicago Street — deep-dish pizza and burgers in DHA Phase 1, Lahore.</span>
           </h1>
-          <p className="mt-5 max-w-sm text-base font-medium leading-relaxed text-teal-dark lg:text-lg">
+          <p className="relative z-30 order-4 mt-2 max-w-md text-[15px] font-medium leading-relaxed text-teal-dark sm:text-base lg:mt-5 lg:max-w-sm lg:text-lg">
             Chicago-inspired deep-dish pizzas, indulgent burgers and bold flavours. Right here in Lahore.
           </p>
-          <div className="mt-7 flex gap-2 sm:gap-3">
+          <div className="relative z-30 order-5 mt-5 grid grid-cols-2 gap-2 sm:flex sm:gap-3 lg:mt-7 [&>*]:min-w-0 [&_a]:w-full [&_a]:justify-center [&>button]:justify-center sm:[&_a]:w-auto">
             <button
               type="button"
               onClick={() => view(item.id)}
               className="group inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-full bg-teal-dark px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] text-white transition hover:bg-white hover:text-teal-dark sm:px-6 sm:text-sm"
             >
-              Order {s.short} <ArrowUpRight className="size-4 transition group-hover:rotate-45" />
+              <span className="sm:hidden">Order now</span>
+              <span className="hidden sm:inline">Order {s.short}</span>
+              <ArrowUpRight className="size-4 transition group-hover:rotate-45" />
             </button>
             <Cta href="#menu" variant="white" icon={<ArrowRight className="size-4" />}>
               Explore Menu
@@ -131,7 +133,7 @@ export default function Hero() {
         </div>
 
         {/* Stage */}
-        <div className="relative order-first -mx-5 mb-2 h-[96vw] max-h-[600px] sm:h-[72vw] lg:absolute lg:inset-0 lg:mx-0 lg:mb-0 lg:h-auto lg:max-h-none">
+        <div className="relative order-3 -mx-5 mt-1 h-[84vw] max-h-[560px] sm:h-[54vw] lg:absolute lg:inset-0 lg:order-none lg:mx-0 lg:mt-0 lg:h-auto lg:max-h-none">
           <motion.div style={{ y: wordY }} aria-hidden className="pointer-events-none absolute inset-x-0 top-[2%] flex justify-center lg:left-[36%] lg:top-[6%]">
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.span
@@ -149,7 +151,7 @@ export default function Hero() {
 
           <motion.div
             style={{ y: stageY }}
-            className="absolute bottom-[-8%] left-1/2 z-20 aspect-[4/5] h-[100%] -translate-x-1/2 lg:bottom-[-12%] lg:left-auto lg:right-[5%] lg:h-[86%] lg:translate-x-0"
+            className="absolute bottom-0 left-1/2 z-20 aspect-[4/5] h-[100%] -translate-x-1/2 lg:bottom-[-12%] lg:left-auto lg:right-[5%] lg:h-[86%] lg:translate-x-0"
           >
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.div
@@ -207,7 +209,7 @@ export default function Hero() {
         </div>
 
         {/* Controls */}
-        <div className="relative z-30 mt-8 flex items-center justify-between gap-6 lg:absolute lg:bottom-[13%] lg:left-10 lg:mt-0 lg:w-[33%] xl:left-14">
+        <div className="relative z-30 order-6 mt-6 flex items-center justify-between gap-6 lg:absolute lg:bottom-[13%] lg:left-10 lg:mt-0 lg:w-[33%] xl:left-14">
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline gap-3">
               <span className="display text-2xl">0{i + 1}</span>

@@ -44,8 +44,8 @@ export default function NextStop() {
                   className="group flex items-center gap-5 py-4 transition md:gap-10 md:py-5"
                 >
                   <span className="display w-8 text-xl text-teal">0{n + 1}</span>
-                  <span className="display flex-1 text-[9vw] leading-none transition group-hover:translate-x-2 group-hover:text-teal md:text-6xl">{r.label}</span>
-                  <span className="hidden text-right text-sm text-ink/50 md:block">{r.note}</span>
+                  <span className="display flex-1 text-[8.5vw] leading-[0.95] transition group-hover:translate-x-2 group-hover:text-teal sm:text-5xl lg:text-6xl">{r.label}</span>
+                  <span className="hidden text-right text-sm text-ink/50 lg:block">{r.note}</span>
                   <span className="grid size-11 shrink-0 place-items-center rounded-full ring-1 ring-teal-dark/20 transition group-hover:rotate-45 group-hover:bg-teal group-hover:text-white group-hover:ring-teal">
                     <ArrowUpRight className="size-5" />
                   </span>

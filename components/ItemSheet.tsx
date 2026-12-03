@@ -52,7 +52,7 @@ function Sheet({ m, onClose }: { m: MenuItem; onClose: () => void }) {
         exit={{ y: 80, opacity: 0 }}
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="relative h-52 shrink-0 bg-mist md:h-auto">
+        <div className="relative h-40 shrink-0 bg-mist sm:h-52 md:h-auto">
           {m.image ? (
             <Image src={m.image} alt={m.name} fill sizes="(min-width:768px) 450px, 100vw" quality={80} className="object-cover" />
           ) : (

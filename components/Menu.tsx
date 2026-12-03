@@ -18,7 +18,12 @@ const cover: Partial<Record<CategoryId, string>> = {
   sandwiches: "/images/club-sandwich.jpg",
   pasta: "/images/fettuccine-pasta.jpg",
   wrap: "/images/chicken-crunch-wrap.jpg",
+  beverages: "/images/mint-margarita.jpg",
+  sauces: "/images/sauces.jpg",
 };
+
+/** Colour swatches for the dips (no product photos exist for them). */
+const sauceTone: Record<number, string> = { 12174: "#f3ead2", 12175: "#5b2a17", 12176: "#8fb24f", 12177: "#d9a521" };
 
 /** Items that need a choice (size, beef/chicken, flavours) open the sheet; the rest add in one tap. */
 const needsChoice = (m: MenuItem) => m.options.some((g) => g.kind === "single" && !g.name.startsWith("Add on"));
@@ -27,18 +32,24 @@ function Row({ m }: { m: MenuItem }) {
   const { add, view } = useCart();
   return (
     <li className="min-w-0">
-      <div className="group flex items-center gap-4 rounded-3xl bg-white p-3 ring-1 ring-teal-dark/[0.07] transition hover:shadow-[0_12px_30px_-12px_rgb(11_79_82/0.25)] hover:ring-teal/40">
-        <button type="button" onClick={() => view(m.id)} className="flex min-w-0 flex-1 items-center gap-4 text-left">
-          <span className="relative size-20 shrink-0 overflow-hidden rounded-2xl bg-mist md:size-24">
+      <div className="group flex items-center gap-2.5 rounded-3xl bg-white p-2.5 sm:gap-4 sm:p-3 ring-1 ring-teal-dark/[0.07] transition hover:shadow-[0_12px_30px_-12px_rgb(11_79_82/0.25)] hover:ring-teal/40">
+        <button type="button" onClick={() => view(m.id)} className="flex min-w-0 flex-1 items-center gap-3 text-left sm:gap-4">
+          <span className="relative size-16 shrink-0 overflow-hidden rounded-2xl bg-mist sm:size-20 md:size-24">
             {m.image ? (
               <Image src={m.image} alt="" fill sizes="96px" quality={70} className="object-cover transition duration-500 group-hover:scale-110" />
+            ) : sauceTone[m.id] ? (
+              <span className="grid size-full place-items-center bg-teal-dark">
+                <span className="relative size-[62%] rounded-full shadow-[inset_0_-6px_10px_rgb(0_0_0/0.25),0_6px_14px_rgb(0_0_0/0.35)] ring-4 ring-white" style={{ background: sauceTone[m.id] }}>
+                  <span className="absolute left-[22%] top-[18%] size-[26%] rounded-full bg-white/50 blur-[1px]" />
+                </span>
+              </span>
             ) : (
               <span className="display grid size-full place-items-center text-2xl text-teal">{m.name.replace(/^The /, "")[0]}</span>
             )}
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block font-bold leading-snug text-teal-dark">{m.name}</span>
-            <span className="mt-1 line-clamp-2 text-[13px] leading-snug text-ink/55">{m.description ?? optionSummary(m)}</span>
+            <span className="block text-[15px] font-bold leading-tight text-teal-dark sm:text-base sm:leading-snug">{m.name}</span>
+            <span className="mt-1 line-clamp-2 text-xs leading-snug text-ink/55 sm:text-[13px]">{m.description ?? optionSummary(m)}</span>
             <span className="mt-1.5 block text-sm font-bold text-teal-deep">{priceLabel(m)}</span>
           </span>
         </button>
@@ -46,7 +57,7 @@ function Row({ m }: { m: MenuItem }) {
           type="button"
           onClick={() => (needsChoice(m) ? view(m.id) : add(m))}
           aria-label={needsChoice(m) ? `Choose options for ${m.name}` : `Add ${m.name} to cart`}
-          className="grid size-11 shrink-0 place-items-center rounded-full bg-teal text-white shadow-md shadow-teal/30 transition hover:scale-105 hover:bg-teal-dark active:scale-95"
+          className="grid size-10 shrink-0 place-items-center rounded-full bg-teal text-white sm:size-11 shadow-md shadow-teal/30 transition hover:scale-105 hover:bg-teal-dark active:scale-95"
         >
           <Plus className="size-5" />
         </button>
@@ -91,8 +102,12 @@ export default function Menu() {
 
   // Keep the active chip visible in the strip.
   useEffect(() => {
-    const chip = chips.current?.querySelector<HTMLElement>(`[data-cat="${active}"]`);
-    if (chip && chips.current) chips.current.scrollTo({ left: chip.offsetLeft - 20, behavior: "smooth" });
+    const nav = chips.current;
+    const chip = nav?.querySelector<HTMLElement>(`[data-cat="${active}"]`);
+    if (chip && nav) {
+      const left = nav.scrollLeft + chip.getBoundingClientRect().left - nav.getBoundingClientRect().left - 20;
+      nav.scrollTo({ left, behavior: "smooth" });
+    }
   }, [active]);
 
   // Explore strip → jump to a category.
@@ -147,6 +162,7 @@ export default function Menu() {
                 key={g.id}
                 href={`#cat-${g.id}`}
                 data-cat={g.id}
+                onClick={() => setActive(g.id)}
                 aria-current={active === g.id ? "true" : undefined}
                 className={`shrink-0 rounded-full px-4 py-2.5 text-[13px] font-bold transition ${active === g.id ? "bg-teal text-white shadow-md shadow-teal/30" : "bg-mist text-teal-dark hover:bg-teal/15"}`}
               >
@@ -166,7 +182,7 @@ export default function Menu() {
         {groups.length === 0 && <p className="py-24 text-center text-ink/55">No dishes match “{q}”. Try “pizza”, “beef” or “fries”.</p>}
 
         {groups.map((g) => (
-          <section key={g.id} id={`cat-${g.id}`} aria-labelledby={`h-${g.id}`} className="scroll-mt-[150px] pt-12 md:scroll-mt-[140px]">
+          <section key={g.id} id={`cat-${g.id}`} aria-labelledby={`h-${g.id}`} className="scroll-mt-[175px] pt-10 md:scroll-mt-[150px] md:pt-12">
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-[300px_1fr] lg:gap-8">
               <motion.header
                 initial={{ opacity: 0, y: 20 }}

@@ -60,7 +60,7 @@ export default function Reviews() {
                     <Star key={s} className="size-5 fill-current" />
                   ))}
                 </div>
-                <blockquote className="mt-6 text-3xl font-medium leading-tight tracking-tight md:text-[2.75rem]">“{r.quote}”</blockquote>
+                <blockquote className="mt-6 text-[1.6rem] font-medium leading-snug tracking-tight sm:text-3xl md:text-[2.75rem] md:leading-tight">“{r.quote}”</blockquote>
                 <figcaption className="mt-8 flex items-center gap-4">
                   <span className="display grid size-12 place-items-center rounded-full bg-white text-xl text-teal-dark">{r.name[0]}</span>
                   <span>

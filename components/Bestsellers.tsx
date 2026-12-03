@@ -9,11 +9,11 @@ import { useCart } from "@/lib/cart";
 type Card = { id: number; n: string; kicker: string; note?: string; img: string; tone: "teal" | "white" | "photo"; contain?: boolean; className: string };
 
 const cards: Card[] = [
-  { id: 12153, n: "01", kicker: "The signature", note: "pull it long", img: "/images/deep-dish-chicago-special.jpg", tone: "photo", className: "lg:col-span-7 lg:row-span-2 min-h-[520px] lg:min-h-[700px]" },
+  { id: 12153, n: "01", kicker: "The signature", note: "pull it long", img: "/images/deep-dish-chicago-special.jpg", tone: "photo", className: "md:col-span-2 lg:col-span-7 lg:row-span-2 min-h-[440px] md:min-h-[480px] lg:min-h-[700px]" },
   { id: 12147, n: "02", kicker: "Beef or chicken", img: "/images/cut/molten-lava-sq.png", tone: "teal", contain: true, className: "lg:col-span-5 min-h-[340px]" },
   { id: 12169, n: "03", kicker: "Fries, loaded", img: "/images/cut/loaded-fries-plate.png", tone: "white", contain: true, className: "lg:col-span-5 min-h-[340px]" },
-  { id: 12146, n: "04", kicker: "Pull apart", img: "/images/cheezy-sticks.jpg", tone: "photo", className: "lg:col-span-6 min-h-[380px]" },
-  { id: 12163, n: "05", kicker: "Creamy & cheesy", img: "/images/fettuccine-pasta.jpg", tone: "photo", className: "lg:col-span-6 min-h-[380px]" },
+  { id: 12146, n: "04", kicker: "Pull apart", img: "/images/cheezy-sticks.jpg", tone: "photo", className: "lg:col-span-6 min-h-[340px] lg:min-h-[380px]" },
+  { id: 12163, n: "05", kicker: "Creamy & cheesy", img: "/images/fettuccine-pasta.jpg", tone: "photo", className: "lg:col-span-6 min-h-[340px] lg:min-h-[380px]" },
 ];
 
 function BentoCard({ c, i }: { c: Card; i: number }) {
@@ -81,7 +81,7 @@ export default function Bestsellers() {
           </div>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-12">
           {cards.map((c, i) => (
             <BentoCard key={c.id} c={c} i={i} />
           ))}

@@ -63,12 +63,12 @@ export default function Burgers() {
                     ))}
                   </p>
                 )}
-                <div className="mt-7 flex flex-wrap items-center gap-3">
-                  <span className="display mr-2 text-4xl">{priceLabel(b)}</span>
-                  <button type="button" onClick={() => add(b)} className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-5 text-sm font-bold text-teal-dark transition hover:bg-teal-dark hover:text-white">
+                <div className="mt-6 grid grid-cols-2 items-center gap-2 sm:mt-7 sm:flex sm:flex-wrap sm:gap-3">
+                  <span className="display col-span-2 text-4xl sm:mr-2">{priceLabel(b)}</span>
+                  <button type="button" onClick={() => add(b)} className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-bold text-teal-dark transition hover:bg-teal-dark hover:text-white">
                     <Plus className="size-4" /> Add to cart
                   </button>
-                  <button type="button" onClick={() => view(b.id)} className="inline-flex h-12 items-center gap-2 rounded-full px-4 text-sm font-semibold ring-2 ring-inset ring-white/50 transition hover:bg-white/15">
+                  <button type="button" onClick={() => view(b.id)} className="inline-flex h-12 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold ring-2 ring-inset ring-white/50 transition hover:bg-white/15">
                     <SlidersHorizontal className="size-4" /> Customise
                   </button>
                 </div>
@@ -78,7 +78,7 @@ export default function Burgers() {
 
           {/* Stage */}
           <div
-            className="relative order-1 h-[86vw] max-h-[620px] touch-pan-y lg:order-2 lg:h-[600px]"
+            className="relative order-1 h-[86vw] max-h-[620px] touch-pan-y sm:h-[62vw] lg:order-2 lg:h-[600px]"
             onPointerDown={(e) => (e.currentTarget.dataset.x = String(e.clientX))}
             onPointerUp={(e) => {
               const dx = e.clientX - Number(e.currentTarget.dataset.x ?? e.clientX);
@@ -126,7 +126,7 @@ export default function Burgers() {
         </div>
 
         {/* Rail */}
-        <div role="tablist" aria-label="Burgers" className="no-scrollbar -mx-5 mt-8 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:grid md:grid-cols-6 md:px-0">
+        <div role="tablist" aria-label="Burgers" className="no-scrollbar -mx-5 mt-8 flex snap-x scroll-px-5 gap-2 overflow-x-auto px-5 pb-1 md:scroll-px-10 md:-mx-10 md:px-10 xl:mx-0 xl:grid xl:grid-cols-6 xl:px-0">
           {burgers.map((x, n) => (
             <button
               key={x.id}
@@ -134,7 +134,7 @@ export default function Burgers() {
               role="tab"
               aria-selected={n === i}
               onClick={() => go(n)}
-              className={`flex shrink-0 items-center gap-3 rounded-2xl p-2 pr-4 text-left transition ${n === i ? "bg-white text-teal-dark shadow-lg" : "bg-white/10 hover:bg-white/20"}`}
+              className={`flex shrink-0 snap-start items-center gap-3 rounded-2xl p-2 pr-4 text-left transition ${n === i ? "bg-white text-teal-dark shadow-lg" : "bg-white/10 hover:bg-white/20"}`}
             >
               <span className="relative size-12 shrink-0">
                 <Image src={x.cutout!} alt="" fill sizes="48px" className="object-contain" />

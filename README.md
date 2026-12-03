@@ -29,7 +29,7 @@ Design: Fraunces (display) + Plus Jakarta Sans (text); turquoise `#1abac1`, whit
 
 ## Images
 
-`public/images/*` are the restaurant's own photos from now.menu (resized). `public/images/cut/*` are background-removed versions (made locally with `rembg`). `firehouse.jpg` and `mama-mia.jpg` come from the Foodpanda listing (Foodpanda reuses the Smoke House photo for the Firehouse — ask the client for a real one). Plain/masala/garlic-mayo fries, drinks, sauces and Half & Half have no photo anywhere, so they use lettered tiles.
+`public/images/*` are the restaurant's own photos from now.menu (resized). `public/images/cut/*` are background-removed versions (made locally with `rembg`). `firehouse.jpg` and `mama-mia.jpg` come from the Foodpanda listing (Foodpanda reuses the Smoke House photo for the Firehouse — ask the client for a real one). Drink photos (`cold-drink`, `water`, `mint-margarita`, `oreo-shake`) are AI-generated representative images — replace with real shots. `plain-fries.jpg` is cropped from the restaurant's Chicken Crispers photo, `half-half.jpg` combines two of their deep-dish photos, and `sauces.jpg` is cropped from their Loaded Fries photo. Sauces use colour swatches; masala and garlic-mayo fries use lettered tiles.
 
 **Before going live:** get Chicago Street's written permission to use their photography and brand, and ask them for higher-resolution interior/storefront photos (the only interior image available is 767px).
 
